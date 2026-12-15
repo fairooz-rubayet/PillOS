@@ -36,6 +36,28 @@ Type 'help' for commands.
 pill>
 ```
 
+## The PillOS family
+
+This Blue Pill (F103) port is one of six. Same kernel policy, same shell,
+board layer rewritten per chip — each port is compile-verified,
+host-tested, and shipped with prebuilt release binaries:
+
+| Board | Chip | Repo | Flash this port |
+|---|---|---|---|
+| STM32 Blue Pill | STM32F103C8T6 (M3) | **you are here** | 18.2 KiB |
+| STM32F4-Discovery | STM32F407VG (M4F) | [PillOS-STM32F4-Discovery](https://github.com/jayemabu-spec/PillOS-STM32F4-Discovery) | 18.6 KiB |
+| Raspberry Pi Pico | RP2040 (M0+) | [PillOS-Pico-RP2040](https://github.com/jayemabu-spec/PillOS-Pico-RP2040) | 19.1 KiB |
+| Arduino Zero / XIAO | SAMD21G18A (M0+) | [PillOS-SAMD21-Zero](https://github.com/jayemabu-spec/PillOS-SAMD21-Zero) | 19.5 KiB |
+| PCA10056 DK / XIAO BLE | nRF52840 (M4F) | [PillOS-nRF52840](https://github.com/jayemabu-spec/PillOS-nRF52840) | 18.4 KiB |
+| Arduino Uno | ATmega328P (AVR) | [PillOS-ATmega328P-Uno](https://github.com/jayemabu-spec/PillOS-ATmega328P-Uno) | 13.6 KiB |
+
+Not covered (yet): ESP32/ESP8266 and similar parts need multi-GB vendor
+SDKs (ESP-IDF, Xtensa toolchain) rather than the single bare-metal
+toolchain every port above uses — that's the roadmap, not a weekend port.
+The kernel/shell core is structured so a new Cortex-M port is mostly a
+new `board.c`/`uart.c`/`startup` triple; see
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
 ## Features
 
 - **Preemptive round-robin kernel** for Cortex-M3: SysTick time slices,
