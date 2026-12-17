@@ -5,6 +5,8 @@
 ![Language: C11](https://img.shields.io/badge/Language-C11-orange.svg)
 ![Kernel: preemptive round-robin](https://img.shields.io/badge/Kernel-preemptive%20round--robin-green.svg)
 
+> Part of the [PillOS ecosystem](https://github.com/jayemabu-spec/PillOS-Hub) - an independent embedded/hardware engineering collection by A J M Fairooz Rubayet.
+
 **A tiny operating system for the STM32 Blue Pill.** Flash it onto an
 STM32F103C8T6 board, open a serial terminal, and your Blue Pill boots into a
 mini computer: a real preemptive kernel, an interactive shell with line
