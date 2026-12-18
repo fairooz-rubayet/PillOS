@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Structure audit (ports/envs/board defs/HAL symbols)
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$PWD"
+          INI="$ROOT/platformio.ini"
+          BOARDS="$ROOT/boards/boards.h"
+          errs=0
+
+          echo "== env count =="
+          envs=$(grep -c '^\[env:' "$INI")
+          ports=$(find ports -mindepth 1 -maxdepth 1 -type d ! -name template | wc -l)
+          defs=$(grep -oE '\-DPILLOS_BOARD_[A-Z0-9_]+' "$INI" | sort -u | wc -l)
+          echo "envs=$envs ports=$ports board_defs=$defs"
+
+          echo "== referenced port files exist =="
+          while read -r ref; do
+            f=$(echo "$ref" | sed -E 's#.*\+<\.\./([^>]+)>.*#\1#')
+            if [ ! -f "$ROOT/$f" ]; then echo "MISSING $f"; errs=$((errs+1)); fi
+          done < <(grep -oE '\+<\.\./ports/[^>]+>' "$INI")
+
+          echo "== board defs present =="
+          while read -r d; do
+            d=${d#-D}
+            if ! grep -q "$d" "$BOARDS"; then echo "MISSING board def $d"; errs=$((errs+1)); fi
+          done < <(grep -oE '\-DPILLOS_BOARD_[A-Z0-9_]+' "$INI" | sort -u)
+
+          echo "== HAL symbols =="
+          required="hal_init hal_millis hal_delay_ms hal_led_init hal_led_write hal_led_toggle hal_idle hal_irq_disable hal_irq_enable hal_console_putc hal_console_write"
+          while read -r f; do
+            for sym in $required; do
+              if ! grep -q "$sym" "$f"; then echo "MISSING $sym in $f"; errs=$((errs+1)); fi
+            done
+            # ensure no Serial.begin in bare-metal (last #else) section
+            if awk 'found{buf=buf "\n" $0} /^#else/{found=1; buf=$0} END{print buf}' "$f" | grep -q 'Serial.begin'; then
+              echo "BAD Serial.begin in bare-metal section: $f"; errs=$((errs+1));
+            fi
+          done < <(find ports -name 'hal_*.c' | sort)
+
+          echo "== result =="
+          if [ "$errs" -ne 0 ]; then echo "FAILED: $errs error(s)"; exit 1; fi
+          echo "OK"

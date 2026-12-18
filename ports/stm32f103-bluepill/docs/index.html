@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PillOS — Tiny Preemptive OS for STM32 Blue Pill (STM32F103C8T6)</title>
+  <meta name="description" content="PillOS is a tiny bare-metal preemptive operating system for the STM32 Blue Pill (STM32F103C8T6, Cortex-M3): round-robin kernel, UART shell, LED heartbeat and SSD1306 OLED. MIT, no HAL/CMSIS.">
+  <meta name="keywords" content="PillOS, STM32 Blue Pill OS, STM32F103C8T6 operating system, tiny RTOS for STM32, bare metal OS STM32, STM32 Blue Pill RTOS, embedded operating system, Cortex-M3 kernel">
+  <meta name="author" content="A J M Fairooz Rubayet">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="canonical" href="https://fairooz-rubayet.github.io/PillOS/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' fill='%23e63946' text-anchor='middle'%3EP%3E%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PillOS">
+  <meta property="og:title" content="PillOS — Tiny Preemptive OS for STM32 Blue Pill">
+  <meta property="og:description" content="Flash an STM32 Blue Pill (STM32F103C8T6) and boot into a mini computer: preemptive round-robin kernel, interactive UART shell, LED heartbeat, optional SSD1306 OLED. Bare-metal C11, MIT licensed.">
+  <meta property="og:url" content="https://fairooz-rubayet.github.io/PillOS/">
+  <meta property="og:image" content="https://fairooz-rubayet.github.io/PillOS/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="PillOS — tiny preemptive operating system for the STM32 Blue Pill">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PillOS — Tiny Preemptive OS for STM32 Blue Pill">
+  <meta name="twitter:description" content="Bare-metal preemptive OS for STM32F103C8T6 (Blue Pill): round-robin kernel, UART shell with tab completion, OLED dashboard. No HAL, no CMSIS. MIT.">
+  <meta name="twitter:image" content="https://fairooz-rubayet.github.io/PillOS/social-preview.png">
+  <style>
+    :root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--text:#e6edf3;--muted:#9da7b1;--red:#e63946;--blue:#58a6ff;--green:#3fb950}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    a{color:var(--blue)}main{max-width:880px;margin:0 auto;padding:24px 20px 64px}
+    .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:14px}
+    h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:.4em 0 .15em}
+    h1 .prompt{color:var(--red);font-family:ui-monospace,Consolas,monospace}
+    .tagline{font-size:1.25rem;color:var(--muted);max-width:42em}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 8px}
+    .btn{display:inline-block;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid var(--line)}
+    .btn.primary{background:var(--red);border-color:var(--red);color:#fff}.btn.ghost{color:var(--text);background:var(--panel)}
+    section{margin-top:44px}h2{font-size:1.6rem;border-bottom:1px solid var(--line);padding-bottom:8px}
+    code,pre{font-family:ui-monospace,Consolas,Menlo,monospace}
+    pre{background:#010409;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-size:.9rem;line-height:1.5}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+    .card h3{margin:.1em 0 .4em;font-size:1.05rem}.card p{margin:0;color:var(--muted)}
+    table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+    th{background:var(--panel)}td{color:var(--muted)}td a{color:var(--text)}
+    details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+    summary{cursor:pointer;font-weight:600}details p{color:var(--muted)}
+    footer{border-top:1px solid var(--line);margin-top:56px;padding-top:16px;color:var(--muted);font-size:.92rem}
+    .ok{color:var(--green)}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://fairooz-rubayet.github.io/PillOS/#os",
+        "name": "PillOS",
+        "alternateName": "PillOS for STM32 Blue Pill",
+        "description": "A tiny preemptive round-robin operating system for the STM32 Blue Pill (STM32F103C8T6, ARM Cortex-M3) written in bare-metal C11 with an interactive UART shell, LED heartbeat task and optional SSD1306 OLED dashboard. No vendor HAL, CMSIS or STM32Cube dependency.",
+        "codeRepository": "https://github.com/fairooz-rubayet/PillOS",
+        "url": "https://fairooz-rubayet.github.io/PillOS/",
+        "programmingLanguage": {"@type":"ComputerLanguage","name":"C"},
+        "runtimePlatform": "STM32F103C8T6 (ARM Cortex-M3 @ 72 MHz)",
+        "softwareVersion": "1.0.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": {"@type":"Person","name":"A J M Fairooz Rubayet","url":"https://fairooz-rubayet.github.io/","sameAs":["https://github.com/fairooz-rubayet","https://github.com/fairooz-rubayet/PillOS"]},
+        "targetProduct": {"@type":"SoftwareApplication","name":"PillOS","applicationCategory":"Operating System","operatingSystem":"STM32F103C8T6 bare metal"}
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type":"Question","name":"What is PillOS?","acceptedAnswer":{"@type":"Answer","text":"PillOS is a tiny preemptive operating system written from scratch in C11 for the STM32 Blue Pill board (STM32F103C8T6, Cortex-M3 at 72 MHz). It has a real round-robin kernel with SysTick/PendSV context switching, an interactive UART shell, a heartbeat LED task and an optional SSD1306 OLED dashboard."}},
+          {"@type":"Question","name":"Which STM32 Blue Pill does PillOS run on?","acceptedAnswer":{"@type":"Answer","text":"Any STM32F103C8T6 Blue Pill board, including common clones. The default build targets the official part's 64 KiB flash and 20 KiB RAM; PillOS itself uses about 18 KiB of flash, and the linker script can be adjusted for 128K-flash clones."}},
+          {"@type":"Question","name":"Do I need STM32Cube, HAL or CMSIS to build PillOS?","acceptedAnswer":{"@type":"Answer","text":"No. PillOS has zero vendor dependencies. You only need the GNU Arm embedded toolchain (arm-none-eabi-gcc) plus make, CMake, or the included dependency-free Python builder (python tools/build.py)."}},
+          {"@type":"Question","name":"PillOS vs FreeRTOS — what is the difference?","acceptedAnswer":{"@type":"Answer","text":"FreeRTOS is a full-featured production RTOS with queues, semaphores, timers and a large ecosystem. PillOS is a deliberately tiny teaching-sized kernel: fixed task table, static stacks, no heap in the kernel, and readable source you can take apart end to end. Use FreeRTOS for production systems; use PillOS to learn how a preemptive kernel actually works."}},
+          {"@type":"Question","name":"How do I install PillOS on a Blue Pill?","acceptedAnswer":{"@type":"Answer","text":"Build with python tools/build.py (or download PillOS.bin/PillOS.hex from the GitHub release), flash it over USB DFU or ST-Link at 0x08000000, then open a serial terminal at 115200 baud 8N1 and type help at the pill> prompt."}},
+          {"@type":"Question","name":"Is PillOS free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. PillOS is MIT licensed, so you can use, modify and redistribute it, including commercially, with attribution."}}
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type":"ListItem","position":1,"name":"A J M Fairooz Rubayet","item":"https://fairooz-rubayet.github.io/"},
+          {"@type":"ListItem","position":2,"name":"Projects","item":"https://fairooz-rubayet.github.io/#projects"},
+          {"@type":"ListItem","position":3,"name":"PillOS","item":"https://fairooz-rubayet.github.io/PillOS/"}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<main>
+  <div class="top">
+    <span>PillOS · STM32F103C8T6 · MIT</span>
+    <span><a href="https://github.com/fairooz-rubayet/PillOS">GitHub repo</a> · <a href="https://fairooz-rubayet.github.io/">Author portfolio</a></span>
+  </div>
+
+  <h1><span class="prompt">pill&gt;</span> PillOS</h1>
+  <p class="tagline">A tiny preemptive operating system for the <strong>STM32 Blue Pill</strong>. Flash an STM32F103C8T6 and it boots into a mini computer: a real round-robin kernel, an interactive UART shell, a heartbeat LED and an optional OLED dashboard — no HAL, no CMSIS, no vendor SDK. Just readable bare-metal C11.</p>
+
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/fairooz-rubayet/PillOS/releases/latest">Download PillOS v1.0.0</a>
+    <a class="btn ghost" href="https://github.com/fairooz-rubayet/PillOS#quick-start">Quick start guide</a>
+    <a class="btn ghost" href="ARCHITECTURE.md">Kernel architecture docs</a>
+  </div>
+  <p><span class="ok">●</span> Prebuilt <code>.bin</code>/<code>.hex</code> in every GitHub Release — no toolchain needed to try it.</p>
+
+  <section aria-labelledby="boot">
+    <h2 id="boot">What boot looks like</h2>
+    <pre>[boot] PillOS 1.0.0 starting
+[boot] core clock: 72 MHz
+[boot] UART1 console ready (115200 baud, 8N1)
+[boot] kernel ready (1 ms tick, 10 ms time slice)
+[boot] shell task created
+[boot] led task created (PC13, blinking)
+[boot] 4 tasks ready - starting scheduler
+
+pill&gt; help
+pill&gt; calc (2+3)*4-10/3
+= 17  (0x00000011)
+pill&gt; led blink 200
+led blinking every 200 ms</pre>
+  </section>
+
+  <section aria-labelledby="features">
+    <h2 id="features">Features</h2>
+    <div class="grid">
+      <div class="card"><h3>Preemptive round-robin kernel</h3><p>SysTick time slices, PendSV context switches on PSP, blocking delays and yield — written from scratch for Cortex-M3 in <code>kernel.c</code>/<code>port.c</code>.</p></div>
+      <div class="card"><h3>Interactive UART shell</h3><p>Line editing, arrow-key history and Tab completion. Commands: <code>help</code>, <code>tasks</code>, <code>mem</code>, <code>info</code>, <code>calc</code>, <code>led</code>, <code>oled</code>, <code>uptime</code>, <code>reboot</code> and more.</p></div>
+      <div class="card"><h3>Static everything</h3><p>Fixed task table and a bump-allocated stack pool painted with <code>0xA5A5A5A5</code> for stack high-water marks. No heap in the kernel, so memory behaviour is predictable.</p></div>
+      <div class="card"><h3>Zero vendor dependencies</h3><p>No CMSIS, no STM32Cube. A minimal register-map header and <code>arm-none-eabi-gcc</code> are all you need. Builds in ~18 KiB flash.</p></div>
+      <div class="card"><h3>Optional SSD1306 OLED</h3><p>Bit-banged I2C dashboard (uptime, task count, LED mode, tick). No display plugged in? The driver probes the bus and idles politely.</p></div>
+      <div class="card"><h3>Host-tested modules</h3><p>The calculator and ring buffer are pure C with 52 host tests (<code>tests/host_test.c</code>) that run on any PC — no hardware required.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="family">
+    <h2 id="family">The PillOS family — six ports, one kernel policy</h2>
+    <p>Same scheduler policy and shell on every port; the board layer is rewritten per chip. Each port is compile-verified, host-tested and shipped with prebuilt release binaries.</p>
+    <table>
+      <tr><th>Board</th><th>Chip</th><th>Repository</th></tr>
+      <tr><td>STM32 Blue Pill</td><td>STM32F103C8T6 (Cortex-M3)</td><td><a href="https://github.com/fairooz-rubayet/PillOS">you are here (primary port)</a></td></tr>
+      <tr><td>STM32F4-Discovery</td><td>STM32F407VG (Cortex-M4F)</td><td><a href="https://github.com/fairooz-rubayet/PillOS-STM32F4-Discovery">PillOS-STM32F4-Discovery</a></td></tr>
+      <tr><td>Raspberry Pi Pico</td><td>RP2040 (Cortex-M0+)</td><td><a href="https://github.com/fairooz-rubayet/PillOS-Pico-RP2040">PillOS-Pico-RP2040</a></td></tr>
+      <tr><td>Arduino Zero / XIAO</td><td>SAMD21G18A (Cortex-M0+)</td><td><a href="https://github.com/fairooz-rubayet/PillOS-SAMD21-Zero">PillOS-SAMD21-Zero</a></td></tr>
+      <tr><td>PCA10056 DK / XIAO BLE</td><td>nRF52840 (Cortex-M4F)</td><td><a href="https://github.com/fairooz-rubayet/PillOS-nRF52840">PillOS-nRF52840</a></td></tr>
+      <tr><td>Arduino Uno</td><td>ATmega328P (AVR 8-bit)</td><td><a href="https://github.com/fairooz-rubayet/PillOS-ATmega328P-Uno">PillOS-ATmega328P-Uno</a></td></tr>
+    </table>
+    <p>Ecosystem hub: <a href="https://github.com/fairooz-rubayet/PillOS-Hub">github.com/fairooz-rubayet/PillOS-Hub</a></p>
+  </section>
+
+  <section aria-labelledby="quickstart">
+    <h2 id="quickstart">Quick start (60 seconds)</h2>
+    <pre># 1. Build — pick one
+python tools/build.py
+# or: make
+# or: cmake -S . -B build &amp;&amp; cmake --build build
+
+# 2. Flash PillOS.hex/.bin at 0x08000000 (USB DFU or ST-Link)
+# 3. Open a serial terminal: 115200 baud, 8N1, no flow control
+# 4. Type: help</pre>
+    <p>Full wiring (USART1 PA9/PA10, ST-Link SWD, OLED PB6/PB7), troubleshooting and configuration options are documented in the <a href="https://github.com/fairooz-rubayet/PillOS#quick-start">GitHub README quick start</a>.</p>
+  </section>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">Frequently asked questions</h2>
+    <details><summary>What is PillOS?</summary><p>PillOS is a tiny preemptive operating system written from scratch in C11 for the STM32 Blue Pill (STM32F103C8T6, Cortex-M3 @ 72 MHz): round-robin kernel, interactive UART shell, heartbeat LED and optional SSD1306 OLED dashboard.</p></details>
+    <details><summary>Which STM32 Blue Pill does PillOS run on?</summary><p>Any STM32F103C8T6 Blue Pill, including common clones. Default build: 64 KiB flash / 20 KiB RAM; PillOS uses ~18 KiB flash, and the linker script adjusts easily for 128K-flash clones.</p></details>
+    <details><summary>Do I need STM32Cube, HAL or CMSIS?</summary><p>No — zero vendor dependencies. Only <code>arm-none-eabi-gcc</code> plus make/CMake or the included Python builder.</p></details>
+    <details><summary>PillOS vs FreeRTOS — what's the difference?</summary><p>FreeRTOS is a full production RTOS (queues, semaphores, timers, ecosystem). PillOS is a deliberately tiny, readable teaching kernel: static tasks/stacks, no kernel heap, end-to-end inspectable. Production → FreeRTOS; learning how kernels work → PillOS.</p></details>
+    <details><summary>How do I install PillOS?</summary><p>Build with <code>python tools/build.py</code> or download a prebuilt binary from the <a href="https://github.com/fairooz-rubayet/PillOS/releases/latest">latest GitHub Release</a>, flash at <code>0x08000000</code> (DFU or ST-Link), open 115200 8N1 serial and type <code>help</code>.</p></details>
+    <details><summary>Is PillOS free?</summary><p>Yes — MIT licensed, including commercial use with attribution.</p></details>
+  </section>
+
+  <section aria-labelledby="project">
+    <h2 id="project">About the project</h2>
+    <p>PillOS is built and maintained by <a href="https://fairooz-rubayet.github.io/">A J M Fairooz Rubayet</a>, a Computer Engineering student at VILNIUS TECH (Vilnius, Lithuania) working on bare-metal firmware, small operating systems and custom PCBs. Source, issues and contributions: <a href="https://github.com/fairooz-rubayet/PillOS">github.com/fairooz-rubayet/PillOS</a>.</p>
+  </section>
+
+  <footer>
+    PillOS v1.0.0 · MIT License · STM32F103C8T6 (Blue Pill) · <a href="https://github.com/fairooz-rubayet/PillOS">github.com/fairooz-rubayet/PillOS</a>
+  </footer>
+</main>
+</body>
+</html>

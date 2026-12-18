@@ -1,0 +1,12 @@
+﻿# Build artifacts
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+*.uf2
+*.lst
+build/
+**/build/
+.DS_Store
+Thumbs.db
