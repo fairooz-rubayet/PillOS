@@ -1,8 +1,13 @@
 ﻿# PillOS
 
+<p align="center"><img src="assets/logo/pillos-logo.svg" alt="PillOS" width="420"></p>
+
+
 > One tiny preemptive bare-metal OS family — multiple MCUs, one project.
 
 PillOS is a small, bare-metal, preemptive round-robin operating system written in C for microcontrollers. This repository consolidates the PillOS MCU ports into a single monorepo with a shared kernel architecture (where genuinely common), per-MCU hardware ports, unified documentation, and a unified build/test entry point.
+
+**Live site:** https://fairooz-rubayet.github.io/PillOS/
 
 **Status:** consolidated monorepo (migration prepared locally on `feature/unified-pillos-monorepo`). Hardware verification is per-port and only claimed where evidenced by the original port repos/logs.
 
@@ -142,3 +147,4 @@ This monorepo was assembled from the original PillOS repos (see `MIGRATION_PLAN.
 ## License
 
 MIT (see `LICENSE`). Per-port LICENSE files preserved in their original port directories.
+
