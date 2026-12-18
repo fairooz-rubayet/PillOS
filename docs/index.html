@@ -60,35 +60,25 @@
           <div class="stat"><span class="stat-n">1</span><span class="stat-l">unified repo</span></div>
         </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="capsule-wrap">
-          <div class="orbit orbit-a"></div>
-          <div class="orbit orbit-b"></div>
-          <svg class="capsule-svg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            </defs>
-            <circle cx="210" cy="210" r="170" fill="none" stroke="#2a2a2a" stroke-width="1"/>
-            <circle cx="210" cy="210" r="170" fill="none" stroke="#d82020" stroke-width="1.5" stroke-dasharray="18 10 4 10" class="spin-ring"/>
-            <g transform="translate(210 210) rotate(-28)">
-              <rect x="-150" y="-76" width="300" height="152" rx="76" fill="#d82020"/>
-              <line x1="10" y1="-76" x2="10" y2="76" stroke="#0a0a0a" stroke-width="9"/>
-              <path d="M10,-76 L74,-76 A76,76 0 0 1 74,76 L10,76 Z" fill="#0a0a0a" opacity="0.18"/>
-              <path d="M-110,0 L-55,0 L-28,-30 L25,-30" stroke="#f2ede6" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#glow)"/>
-              <circle cx="33" cy="-30" r="7" fill="#f2ede6"/>
-              <path d="M-55,0 L-28,30 L45,30 L72,0" stroke="#f2ede6" stroke-width="5" fill="none" stroke-linecap="round"/>
-              <circle cx="80" cy="0" r="7" fill="#f2ede6"/>
-              <circle cx="-118" cy="0" r="7" fill="#f2ede6"/>
-            </g>
-            <!-- labels -->
-            <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#8a8480" letter-spacing="2">
-              <text x="210" y="28" text-anchor="middle">KERNEL / SCHEDULER / HAL</text>
-              <text x="210" y="405" text-anchor="middle">CORTEX-M · AVR · BARE METAL</text>
-            </g>
-          </svg>
-          <div class="float-tag ft1">round-robin</div>
-          <div class="float-tag ft2">preemptive</div>
-          <div class="float-tag ft3">no HAL deps</div>
+      <div class="hero-visual">
+        <div class="ascii3d-wrap" id="ascii3dWrap">
+          <div class="ascii3d-top">
+            <span class="ascii3d-label">PILL_OS // 3D_ASCII_CAPSULE</span>
+            <span class="ascii3d-status" id="ascii3dStatus">LIVE</span>
+          </div>
+          <div class="ascii3d-screen" id="ascii3dScreen">
+            <pre id="ascii3d" class="ascii3d" aria-label="Interactive 3D ASCII PillOS capsule logo" role="img"></pre>
+            <div class="ascii3d-wordmark" aria-hidden="true">PILL <span>OS</span></div>
+            <noscript>
+              <img src="assets/pillos-logo.svg" alt="PillOS logo" style="max-width:320px;margin:24px auto;display:block">
+            </noscript>
+          </div>
+          <div class="ascii3d-controls">
+            <button class="ascii-btn" id="ascii3dPause" type="button" aria-pressed="false">PAUSE</button>
+            <button class="ascii-btn" id="ascii3dReset" type="button">RESET</button>
+            <span class="ascii3d-hint">drag to rotate</span>
+          </div>
+          <p class="ascii-caption">3D capsule rendered as ASCII characters. Original PillOS mark — red capsule, circuit trace, bare-metal identity.</p>
         </div>
       </div>
     </section>
@@ -295,7 +285,8 @@ python -c "..."              # see CI audit in .github/workflows/pillos-portable
       <div class="section-head">
         <p class="eyebrow">04 / ARCHITECTURE</p>
         <h2>Understand the <span class="accent">whole stack.</span></h2>
-        <p class="section-lead">From application tasks down to registers. The preemptive ports share the same kernel policy but keep architecture-specific context switching honest.</p>
+        <p class="section-lead">From application tasks down to registers. PillOS is an embedded operating-system family: <strong>six preemptive MCU ports</strong> and a separate <strong>cooperative PillOS Portable</strong> subsystem, with hardware-specific implementations in one unified repository. The preemptive ports share the same kernel policy but keep architecture-specific context switching honest.</p>
+        <p class="section-lead" style="margin-top:10px"><a class="text-link" href="#top">↑ See the live 3D ASCII capsule mark</a></p>
       </div>
       <div class="arch-layout">
         <div class="arch-diagram card">
@@ -424,6 +415,8 @@ make BOARD=bluepill test</code></pre></div></div>
     </div>
   </footer>
 
+  <script src="ascii3d.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
+
