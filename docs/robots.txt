@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jayemabu-spec.github.io/PillOS/sitemap.xml
+Sitemap: https://fairooz-rubayet.github.io/PillOS/sitemap.xml

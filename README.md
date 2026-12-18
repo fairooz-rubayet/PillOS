@@ -4,10 +4,10 @@
 ![Platform: STM32F103](https://img.shields.io/badge/Platform-STM32F103%20(Blue%20Pill)-blue.svg)
 ![Language: C11](https://img.shields.io/badge/Language-C11-orange.svg)
 ![Kernel: preemptive round-robin](https://img.shields.io/badge/Kernel-preemptive%20round--robin-green.svg)
-[![GitHub Release](https://img.shields.io/github/v/release/jayemabu-spec/PillOS?label=Release)](https://github.com/jayemabu-spec/PillOS/releases/latest)
-[![Project website](https://img.shields.io/badge/Website-jayemabu--spec.github.io%2FPillOS-2ea44f)](https://jayemabu-spec.github.io/PillOS/)
+[![GitHub Release](https://img.shields.io/github/v/release/fairooz-rubayet/PillOS?label=Release)](https://github.com/fairooz-rubayet/PillOS/releases/latest)
+[![Project website](https://img.shields.io/badge/Website-fairooz--rubayet.github.io%2FPillOS-2ea44f)](https://fairooz-rubayet.github.io/PillOS/)
 
-> Part of the [PillOS ecosystem](https://github.com/jayemabu-spec/PillOS-Hub) - an independent embedded/hardware engineering collection by A J M Fairooz Rubayet.
+> Part of the [PillOS ecosystem](https://github.com/fairooz-rubayet/PillOS-Hub) - an independent embedded/hardware engineering collection by A J M Fairooz Rubayet.
 
 **A tiny operating system for the STM32 Blue Pill.** Flash it onto an
 STM32F103C8T6 board, open a serial terminal, and your Blue Pill boots into a
@@ -20,7 +20,7 @@ STM32F103 (ARM Cortex-M3 @ 72 MHz) with no HAL, no CMSIS and no STM32Cube
 dependency — this is it: one `Makefile` (or the included Python builder),
 the GNU Arm toolchain, and readable C11 you can take apart.
 
-> **Project website & live overview:** <https://jayemabu-spec.github.io/PillOS/>
+> **Project website & live overview:** <https://fairooz-rubayet.github.io/PillOS/>
 > — boot log, feature tour, the full six-port PillOS family, quick start and
 > FAQ. Prebuilt `PillOS.bin`/`.hex` binaries are in
 > [GitHub Releases](../../releases) if you want to flash without building.
@@ -64,11 +64,11 @@ host-tested, and shipped with prebuilt release binaries:
 | Board | Chip | Repo | Flash this port |
 |---|---|---|---|
 | STM32 Blue Pill | STM32F103C8T6 (M3) | **you are here** | 18.2 KiB |
-| STM32F4-Discovery | STM32F407VG (M4F) | [PillOS-STM32F4-Discovery](https://github.com/jayemabu-spec/PillOS-STM32F4-Discovery) | 18.6 KiB |
-| Raspberry Pi Pico | RP2040 (M0+) | [PillOS-Pico-RP2040](https://github.com/jayemabu-spec/PillOS-Pico-RP2040) | 19.1 KiB |
-| Arduino Zero / XIAO | SAMD21G18A (M0+) | [PillOS-SAMD21-Zero](https://github.com/jayemabu-spec/PillOS-SAMD21-Zero) | 19.5 KiB |
-| PCA10056 DK / XIAO BLE | nRF52840 (M4F) | [PillOS-nRF52840](https://github.com/jayemabu-spec/PillOS-nRF52840) | 18.4 KiB |
-| Arduino Uno | ATmega328P (AVR) | [PillOS-ATmega328P-Uno](https://github.com/jayemabu-spec/PillOS-ATmega328P-Uno) | 13.6 KiB |
+| STM32F4-Discovery | STM32F407VG (M4F) | [PillOS-STM32F4-Discovery](https://github.com/fairooz-rubayet/PillOS-STM32F4-Discovery) | 18.6 KiB |
+| Raspberry Pi Pico | RP2040 (M0+) | [PillOS-Pico-RP2040](https://github.com/fairooz-rubayet/PillOS-Pico-RP2040) | 19.1 KiB |
+| Arduino Zero / XIAO | SAMD21G18A (M0+) | [PillOS-SAMD21-Zero](https://github.com/fairooz-rubayet/PillOS-SAMD21-Zero) | 19.5 KiB |
+| PCA10056 DK / XIAO BLE | nRF52840 (M4F) | [PillOS-nRF52840](https://github.com/fairooz-rubayet/PillOS-nRF52840) | 18.4 KiB |
+| Arduino Uno | ATmega328P (AVR) | [PillOS-ATmega328P-Uno](https://github.com/fairooz-rubayet/PillOS-ATmega328P-Uno) | 13.6 KiB |
 
 Not covered (yet): ESP32/ESP8266 and similar parts need multi-GB vendor
 SDKs (ESP-IDF, Xtensa toolchain) rather than the single bare-metal
@@ -308,7 +308,7 @@ PillOS is a tiny preemptive operating system written from scratch in C11 for
 the STM32 Blue Pill (STM32F103C8T6, Cortex-M3 @ 72 MHz). It has a real
 round-robin kernel with SysTick/PendSV context switching, an interactive
 UART shell, a heartbeat LED task and an optional SSD1306 OLED dashboard.
-See the [project website](https://jayemabu-spec.github.io/PillOS/) for the
+See the [project website](https://fairooz-rubayet.github.io/PillOS/) for the
 boot log and feature tour.
 
 **Which STM32 Blue Pill does PillOS run on?**
