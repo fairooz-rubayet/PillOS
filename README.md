@@ -1,4 +1,4 @@
-# PillOS — Tiny Preemptive OS for STM32 Blue Pill (STM32F103C8T6)
+# PillOS - Tiny Preemptive OS for STM32 Blue Pill (STM32F103C8T6)
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Platform: STM32F103](https://img.shields.io/badge/Platform-STM32F103%20(Blue%20Pill)-blue.svg)
