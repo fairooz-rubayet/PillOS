@@ -210,3 +210,30 @@ pre{margin:0;white-space:pre;overflow-x:auto}
   .spin-ring{animation:none}
   .port-card,.doc-card,.btn,.site-nav a{transition:none}
 }
+
+/* ASCII logo */
+.ascii-logo-wrap{width:min(100%,620px);margin:0 auto;border:1px solid #3a2323;background:linear-gradient(180deg,#121010 0%, #0c0c0c 100%);box-shadow:0 0 0 1px rgba(216,32,32,0.08), 0 20px 60px rgba(0,0,0,0.45)}
+.ascii-logo-top{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:0.68rem;letter-spacing:1.6px;color:var(--muted)}
+.ascii-logo-label{color:#c9b8b5}
+.ascii-status{color:var(--red)}
+.ascii-logo-screen{padding:18px 14px 10px;overflow-x:auto;background:
+  radial-gradient(ellipse 70% 50% at 50% 0%, rgba(216,32,32,0.10), transparent 70%),
+  #0a0a0a}
+.ascii-logo-art{margin:0;font-family:var(--mono);font-size:clamp(0.42rem, 1.05vw, 0.82rem);line-height:1.35;letter-spacing:0.4px;color:#8f8a86;min-height:280px;user-select:none}
+.ascii-logo-art .b{color:#d86a62} /* binary */
+.ascii-logo-art .t{color:#f2ede6;font-weight:600} /* text/logo letters */
+.ascii-logo-art .f{color:#8a8480} /* frame/traces */
+.ascii-logo-art .p{color:#d82020} /* pins/pill outline */
+.ascii-logo-art .d{color:#6f6a66}
+.ascii-logo-controls{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line);border-bottom:1px solid #1d1d1d;flex-wrap:wrap}
+.ascii-btn{background:#141414;color:var(--muted);border:1px solid #3a2a2a;padding:9px 14px;font-family:var(--mono);font-size:0.68rem;letter-spacing:1.5px;cursor:pointer}
+.ascii-btn:hover{color:var(--text);border-color:#6a3030}
+.ascii-btn[aria-pressed="true"]{color:var(--text);border-color:var(--red);background:#1a1212}
+.ascii-caption{margin:0;padding:12px 16px;color:var(--dim);font-family:var(--mono);font-size:0.66rem;line-height:1.7;letter-spacing:0.5px}
+@media (max-width: 720px){
+  .ascii-logo-art{font-size:0.4rem;line-height:1.3;letter-spacing:0.2px;min-height:180px}
+  .ascii-logo-screen{padding:12px 8px}
+}
+@media (prefers-reduced-motion: reduce){
+  .ascii-logo-art{transition:none}
+}

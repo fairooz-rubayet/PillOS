@@ -60,35 +60,21 @@
           <div class="stat"><span class="stat-n">1</span><span class="stat-l">unified repo</span></div>
         </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="capsule-wrap">
-          <div class="orbit orbit-a"></div>
-          <div class="orbit orbit-b"></div>
-          <svg class="capsule-svg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            </defs>
-            <circle cx="210" cy="210" r="170" fill="none" stroke="#2a2a2a" stroke-width="1"/>
-            <circle cx="210" cy="210" r="170" fill="none" stroke="#d82020" stroke-width="1.5" stroke-dasharray="18 10 4 10" class="spin-ring"/>
-            <g transform="translate(210 210) rotate(-28)">
-              <rect x="-150" y="-76" width="300" height="152" rx="76" fill="#d82020"/>
-              <line x1="10" y1="-76" x2="10" y2="76" stroke="#0a0a0a" stroke-width="9"/>
-              <path d="M10,-76 L74,-76 A76,76 0 0 1 74,76 L10,76 Z" fill="#0a0a0a" opacity="0.18"/>
-              <path d="M-110,0 L-55,0 L-28,-30 L25,-30" stroke="#f2ede6" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#glow)"/>
-              <circle cx="33" cy="-30" r="7" fill="#f2ede6"/>
-              <path d="M-55,0 L-28,30 L45,30 L72,0" stroke="#f2ede6" stroke-width="5" fill="none" stroke-linecap="round"/>
-              <circle cx="80" cy="0" r="7" fill="#f2ede6"/>
-              <circle cx="-118" cy="0" r="7" fill="#f2ede6"/>
-            </g>
-            <!-- labels -->
-            <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#8a8480" letter-spacing="2">
-              <text x="210" y="28" text-anchor="middle">KERNEL / SCHEDULER / HAL</text>
-              <text x="210" y="405" text-anchor="middle">CORTEX-M · AVR · BARE METAL</text>
-            </g>
-          </svg>
-          <div class="float-tag ft1">round-robin</div>
-          <div class="float-tag ft2">preemptive</div>
-          <div class="float-tag ft3">no HAL deps</div>
+      <div class="hero-visual">
+        <div class="ascii-logo-wrap">
+          <div class="ascii-logo-top">
+            <span class="ascii-logo-label">PILL_OS_ASCII.LOGO</span>
+            <span class="ascii-status" id="asciiStatus">READY</span>
+          </div>
+          <div class="ascii-logo-screen" id="asciiLogo" aria-label="PillOS interactive ASCII logo" role="img">
+            <pre class="ascii-logo-art" id="asciiLogoArt" aria-hidden="true"></pre>
+          </div>
+          <div class="ascii-logo-controls" aria-label="ASCII logo controls">
+            <button class="ascii-btn" id="asciiBoot" type="button">BOOT</button>
+            <button class="ascii-btn" id="asciiPause" type="button" aria-pressed="false">PAUSE</button>
+            <button class="ascii-btn" id="asciiReset" type="button">RESET</button>
+          </div>
+          <p class="ascii-caption">ASCII logo: Blue-Pill chip silhouette / CPU core / binary bus / PillOS kernel identity.</p>
         </div>
       </div>
     </section>
@@ -424,6 +410,9 @@ make BOARD=bluepill test</code></pre></div></div>
     </div>
   </footer>
 
+  <script src="ascii-logo.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
+
+
