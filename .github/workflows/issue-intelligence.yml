@@ -1,0 +1,61 @@
+name: Issue Intelligence
+
+# Triage helper for new issues: keyword-based labels (only labels that
+# already exist in the repo), likely-relevant files, and next steps.
+# Never implements anything; ambiguous issues get questions, not code.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    name: Triage comment + labels
+    runs-on: ubuntu-latest
+    steps:
+      - name: Triage issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue = context.payload.issue;
+            const text = `${issue.title}\n${issue.body || ''}`.toLowerCase();
+            const has = (...words) => words.some(w => text.includes(w));
+
+            const areaMap = [
+              { label: 'firmware', files: [], when: () => has('kernel', 'scheduler', 'task', 'pendsv', 'systick', 'shell', 'uart', 'oled', 'led', 'calc') },
+              { label: 'build', files: [], when: () => has('build', 'makefile', 'cmake', 'toolchain', 'flash', 'dfu', 'compile', 'gcc') },
+              { label: 'documentation', files: [], when: () => has('readme', 'docs', 'documentation', 'typo', 'wiki') },
+              { label: 'bug', files: [], when: () => has('crash', 'fault', 'hang', 'freeze', 'garbled', 'broken', 'wrong') },
+              { label: 'question', files: [], when: () => issue.title.trim().endsWith('?') || has('how do i', 'how to', 'question') },
+            ];
+            if (has('kernel', 'scheduler', 'pendsv')) areaMap[0].files.push('firmware/kernel.c', 'firmware/port.c', 'docs/ARCHITECTURE.md');
+            if (has('shell', 'uart', 'command')) areaMap[0].files.push('firmware/shell.c', 'firmware/uart.c', 'firmware/ringbuf.h');
+            if (has('calc', 'calculator')) areaMap[0].files.push('firmware/calc.c', 'tests/host_test.c');
+            if (has('oled', 'display', 'i2c')) areaMap[0].files.push('firmware/oled.c', 'firmware/i2c_bitbang.c');
+            if (has(' led', 'heartbeat')) areaMap[0].files.push('firmware/apps.c', 'firmware/board.c');
+            if (has('build', 'makefile', 'cmake', 'toolchain', 'flash', 'dfu')) areaMap[1].files.push('Makefile', 'CMakeLists.txt', 'tools/build.py', 'tools/flash.ps1');
+
+            const wanted = areaMap.filter(a => a.when()).map(a => a.label);
+            const existing = (await github.rest.issues.listLabelsForRepo({ owner, repo, per_page: 100 })).data.map(l => l.name);
+            const toAdd = wanted.filter(l => existing.includes(l));
+            if (toAdd.length) {
+              await github.rest.issues.addLabels({ owner, repo, issue_number: issue.number, labels: toAdd });
+            }
+
+            const files = [...new Set(areaMap.flatMap(a => a.files))];
+            const vague = (issue.body || '').trim().length < 200;
+            const body = [
+              '## Issue triage (automated, static)',
+              '',
+              files.length ? `Likely relevant files: ${files.map(f => '`' + f + '`').join(', ')}` : 'No obvious code area matched — a maintainer will route this manually.',
+              '',
+              vague ? '⚠️ This report is brief. To speed up resolution, please add: what you ran/exact steps, expected vs actual behavior, serial/boot log if firmware-related, and your build method (`python tools/build.py` / `make` / prebuilt release).' : 'Suggested next step: a maintainer confirms reproduction, then the fix should ship with a regression test where the module is host-testable (`calc`/`ringbuf`); hardware-only paths should say so explicitly.',
+              '',
+              'For an AI-assisted investigation, a maintainer can comment `/oc investigate this issue` — implementation happens only on clear, approved issues and always via a reviewable PR (never auto-merged).',
+            ].join('\n');
+            await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body });
