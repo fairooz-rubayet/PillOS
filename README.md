@@ -1,9 +1,11 @@
-# PillOS
+# PillOS — Tiny Preemptive OS for STM32 Blue Pill (STM32F103C8T6)
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Platform: STM32F103](https://img.shields.io/badge/Platform-STM32F103%20(Blue%20Pill)-blue.svg)
 ![Language: C11](https://img.shields.io/badge/Language-C11-orange.svg)
 ![Kernel: preemptive round-robin](https://img.shields.io/badge/Kernel-preemptive%20round--robin-green.svg)
+[![GitHub Release](https://img.shields.io/github/v/release/jayemabu-spec/PillOS?label=Release)](https://github.com/jayemabu-spec/PillOS/releases/latest)
+[![Project website](https://img.shields.io/badge/Website-jayemabu--spec.github.io%2FPillOS-2ea44f)](https://jayemabu-spec.github.io/PillOS/)
 
 > Part of the [PillOS ecosystem](https://github.com/jayemabu-spec/PillOS-Hub) - an independent embedded/hardware engineering collection by A J M Fairooz Rubayet.
 
@@ -12,8 +14,23 @@ STM32F103C8T6 board, open a serial terminal, and your Blue Pill boots into a
 mini computer: a real preemptive kernel, an interactive shell with line
 editing and tab completion, a heartbeat LED, and an optional OLED dashboard.
 
-No framework. No vendor SDK. Just a `Makefile`, the GNU Arm toolchain, and
-readable C you can take apart.
+If you are looking for a small, bare-metal **STM32 Blue Pill RTOS-style
+example you can actually read end to end** — a tiny preemptive OS for the
+STM32F103 (ARM Cortex-M3 @ 72 MHz) with no HAL, no CMSIS and no STM32Cube
+dependency — this is it: one `Makefile` (or the included Python builder),
+the GNU Arm toolchain, and readable C11 you can take apart.
+
+> **Project website & live overview:** <https://jayemabu-spec.github.io/PillOS/>
+> — boot log, feature tour, the full six-port PillOS family, quick start and
+> FAQ. Prebuilt `PillOS.bin`/`.hex` binaries are in
+> [GitHub Releases](../../releases) if you want to flash without building.
+
+**Contents:** [The PillOS family](#the-pillos-family) ·
+[Features](#features) · [Hardware & wiring](#hardware) ·
+[Quick start](#quick-start) · [Shell tour](#shell-tour) ·
+[Project structure](#project-structure) · [Configuration](#configuration) ·
+[Extending it](#extending-it) · [Troubleshooting](#troubleshooting) ·
+[FAQ](#faq) · [License](#license)
 
 ```
 [boot] PillOS 1.0.0 starting
@@ -283,6 +300,42 @@ gcc -std=c11 -Wall -Wextra -I firmware tests/host_test.c firmware/calc.c -o host
 
 Issues and PRs welcome. Keep the bar the repo already sets: `-Wall -Wextra
 -Werror` clean, no heap in the kernel, comments that explain *why*.
+
+## FAQ
+
+**What is PillOS?**
+PillOS is a tiny preemptive operating system written from scratch in C11 for
+the STM32 Blue Pill (STM32F103C8T6, Cortex-M3 @ 72 MHz). It has a real
+round-robin kernel with SysTick/PendSV context switching, an interactive
+UART shell, a heartbeat LED task and an optional SSD1306 OLED dashboard.
+See the [project website](https://jayemabu-spec.github.io/PillOS/) for the
+boot log and feature tour.
+
+**Which STM32 Blue Pill does PillOS run on?**
+Any STM32F103C8T6 Blue Pill, including common clones. The default build
+targets the official part's 64 KiB flash / 20 KiB RAM; PillOS itself uses
+~18 KiB of flash, and the linker script adjusts easily for 128K-flash
+clones (see [Configuration](#configuration)).
+
+**Do I need STM32Cube, HAL or CMSIS to build PillOS?**
+No. PillOS has zero vendor dependencies — only `arm-none-eabi-gcc` plus
+make/CMake, or the included dependency-free `python tools/build.py`.
+
+**PillOS vs FreeRTOS — what's the difference?**
+FreeRTOS is a full-featured production RTOS (queues, semaphores, timers,
+large ecosystem). PillOS is a deliberately tiny, readable teaching kernel:
+fixed task table, static stacks, no heap in the kernel, and source you can
+inspect end to end. For production systems, use FreeRTOS; to learn how a
+preemptive kernel actually works, PillOS is built for exactly that.
+
+**How do I install PillOS on a Blue Pill?**
+Build with `python tools/build.py` (or download a prebuilt binary from the
+[latest release](../../releases)), flash at `0x08000000` over USB DFU or
+ST-Link, open a serial terminal at 115200 baud 8N1, and type `help` at the
+`pill>` prompt. Full wiring is in [Hardware](#hardware) above.
+
+**Is PillOS free to use?**
+Yes — MIT licensed, including commercial use with attribution.
 
 ## License
 
