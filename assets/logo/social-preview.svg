@@ -1,0 +1,24 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="PillOS social preview">
+  <defs><style>
+    .bg{fill:#0a0a0a}.grid{stroke:#1a1a1a;stroke-width:1}.red{fill:#d82020}.muted{fill:#a8a29c}.text{fill:#f2ede6}
+  </style></defs>
+  <rect class="bg" width="1200" height="630"/>
+  <g class="grid">
+    <path d="M0 70H1200M0 140H1200M0 210H1200M0 280H1200M0 350H1200M0 420H1200M0 490H1200M0 560H1200"/>
+    <path d="M80 0V630M160 0V630M240 0V630M320 0V630M400 0V630M480 0V630M560 0V630M640 0V630M720 0V630M800 0V630M880 0V630M960 0V630M1040 0V630M1120 0V630"/>
+  </g>
+  <g transform="translate(290 300) rotate(-28)">
+    <rect class="red" x="-150" y="-76" width="300" height="152" rx="76"/>
+    <line x1="10" y1="-76" x2="10" y2="76" stroke="#0a0a0a" stroke-width="9"/>
+    <path d="M10,-76 L74,-76 A76,76 0 0 1 74,76 L10,76 Z" fill="#0a0a0a" opacity="0.18"/>
+    <path d="M-110,0 L-55,0 L-28,-30 L25,-30" stroke="#f2ede6" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="33" cy="-30" r="7" fill="#f2ede6"/>
+    <path d="M-55,0 L-28,30 L45,30 L72,0" stroke="#f2ede6" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="80" cy="0" r="7" fill="#f2ede6"/>
+    <circle cx="-118" cy="0" r="7" fill="#f2ede6"/>
+  </g>
+  <text x="560" y="285" font-family="Arial Black, Helvetica, sans-serif" font-weight="900" font-size="120" fill="#f2ede6">PILL</text>
+  <text x="860" y="285" font-family="Arial Black, Helvetica, sans-serif" font-weight="900" font-size="120" fill="#d82020">OS</text>
+  <text x="562" y="350" font-family="Courier New, monospace" font-size="28" fill="#a8a29c" letter-spacing="6">SMALL KERNELS. REAL HARDWARE. NO BLACK BOXES.</text>
+  <text x="562" y="410" font-family="Courier New, monospace" font-size="20" fill="#7a7570" letter-spacing="3">PREEMPTIVE MCU PORTS  +  PILLOS PORTABLE (COOPERATIVE HAL)</text>
+</svg>

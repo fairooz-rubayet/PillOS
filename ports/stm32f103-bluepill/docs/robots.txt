@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fairooz-rubayet.github.io/PillOS/sitemap.xml

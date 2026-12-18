@@ -1,65 +1,75 @@
-# PillOS - Makefile (GNU Arm Embedded Toolchain assumed on PATH)
+﻿# PillOS unified dispatcher
+# Usage:
+#   make BOARD=bluepill            (or stm32f4_discovery|rp2040|samd21_zero|nrf52840|uno)
+#   make all-ports                 (build all; requires matching toolchains)
+#   make test-all                  (host tests for all ports)
+#   make list
 #
-#   make            build build/PillOS.elf/.bin/.hex
-#   make flash      flash via OpenOCD + ST-Link (adjust if needed)
-#   make clean
-#
-# No make on Windows? Use `python tools/build.py` instead - it finds the
-# compiler in the usual install locations for you.
+# This delegates to each port's preserved build system. It does NOT fake builds.
 
-TARGET    := PillOS
-BUILD_DIR := build
-FIRMWARE  := firmware
+BOARD ?= bluepill
 
-CROSS_COMPILE ?= arm-none-eabi-
-CC      := $(CROSS_COMPILE)gcc
-OBJCOPY := $(CROSS_COMPILE)objcopy
-SIZE    := $(CROSS_COMPILE)size
+BLUEPILL_DIR   := ports/stm32f103-bluepill
+F4_DIR         := ports/stm32f407-discovery
+RP2040_DIR     := ports/rp2040-pico
+SAMD21_DIR     := ports/samd21-zero
+NRF52840_DIR   := ports/nrf52840
+UNO_DIR        := ports/atmega328p-uno
 
-CFLAGS := -mcpu=cortex-m3 -mthumb -mabi=aapcs \
-          -std=c11 -O2 -g3 -Wall -Wextra \
-          -ffunction-sections -fdata-sections \
-          -I$(FIRMWARE)
-# Extra flags you can pass: make CFLAGS_EXTRA="-DPILLOS_DEBUG=1"
+ifeq ($(BOARD),bluepill)
+PORT_DIR := $(BLUEPILL_DIR)
+else ifeq ($(BOARD),stm32f4_discovery)
+PORT_DIR := $(F4_DIR)
+else ifeq ($(BOARD),rp2040)
+PORT_DIR := $(RP2040_DIR)
+else ifeq ($(BOARD),samd21_zero)
+PORT_DIR := $(SAMD21_DIR)
+else ifeq ($(BOARD),nrf52840)
+PORT_DIR := $(NRF52840_DIR)
+else ifeq ($(BOARD),uno)
+PORT_DIR := $(UNO_DIR)
+else
+$(error Unknown BOARD='$(BOARD)'. Use: bluepill|stm32f4_discovery|rp2040|samd21_zero|nrf52840|uno)
+endif
 
-LDFLAGS := -mcpu=cortex-m3 -mthumb -mabi=aapcs \
-           -T$(FIRMWARE)/stm32f103.ld \
-           -specs=nano.specs \
-           -Wl,--gc-sections -Wl,--no-warn-rwx-segments \
-           -Wl,-Map=$(BUILD_DIR)/$(TARGET).map \
-           -Wl,--print-memory-usage \
-           -lc -lm
+.PHONY: all clean test flash size list all-ports test-all
 
-SRCS := $(wildcard $(FIRMWARE)/*.c)
-OBJS := $(patsubst $(FIRMWARE)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
-
-ELF := $(BUILD_DIR)/$(TARGET).elf
-BIN := $(BUILD_DIR)/$(TARGET).bin
-HEX := $(BUILD_DIR)/$(TARGET).hex
-
-all: $(ELF) $(BIN) $(HEX)
-	@$(SIZE) $(ELF)
-
-$(BUILD_DIR)/%.o: $(FIRMWARE)/%.c | $(BUILD_DIR)
-	$(CC) $(CFLAGS) $(CFLAGS_EXTRA) -c $< -o $@
-
-$(ELF): $(OBJS) $(FIRMWARE)/stm32f103.ld
-	$(CC) $(OBJS) $(LDFLAGS) -o $@
-
-$(BIN): $(ELF)
-	$(OBJCOPY) -O binary $< $@
-
-$(HEX): $(ELF)
-	$(OBJCOPY) -O ihex $< $@
-
-$(BUILD_DIR):
-	mkdir -p $(BUILD_DIR)
-
-flash: $(ELF)
-	openocd -f interface/stlink.cfg -f target/stm32f1x.cfg \
-		-c "program $(ELF) verify reset exit"
+all:
+	$(MAKE) -C $(PORT_DIR)
 
 clean:
-	rm -rf $(BUILD_DIR)
+	$(MAKE) -C $(PORT_DIR) clean
 
-.PHONY: all clean flash
+test:
+	$(MAKE) -C $(PORT_DIR) test
+
+flash:
+	$(MAKE) -C $(PORT_DIR) flash
+
+size:
+	$(MAKE) -C $(PORT_DIR) size
+
+list:
+	@echo "PillOS boards:"
+	@echo "  bluepill           -> $(BLUEPILL_DIR)"
+	@echo "  stm32f4_discovery  -> $(F4_DIR)"
+	@echo "  rp2040             -> $(RP2040_DIR)"
+	@echo "  samd21_zero        -> $(SAMD21_DIR)"
+	@echo "  nrf52840           -> $(NRF52840_DIR)"
+	@echo "  uno                -> $(UNO_DIR)"
+
+all-ports:
+	$(MAKE) -C $(BLUEPILL_DIR)
+	$(MAKE) -C $(F4_DIR)
+	$(MAKE) -C $(RP2040_DIR)
+	$(MAKE) -C $(SAMD21_DIR)
+	$(MAKE) -C $(NRF52840_DIR)
+	$(MAKE) -C $(UNO_DIR)
+
+test-all:
+	$(MAKE) -C $(BLUEPILL_DIR) test
+	$(MAKE) -C $(F4_DIR) test
+	$(MAKE) -C $(RP2040_DIR) test
+	$(MAKE) -C $(SAMD21_DIR) test
+	$(MAKE) -C $(NRF52840_DIR) test
+	$(MAKE) -C $(UNO_DIR) test

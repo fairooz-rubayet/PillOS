@@ -1,41 +1,76 @@
-name: CI
+﻿name: PillOS CI
 
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
-
-permissions:
-  contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  workflow_dispatch:
 
 jobs:
   host-tests:
-    name: Host tests (calc + ring buffer)
+    name: host-tests (${{ matrix.port }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        port:
+          - stm32f103-bluepill
+          - stm32f407-discovery
+          - rp2040-pico
+          - samd21-zero
+          - nrf52840
+          - atmega328p-uno
     steps:
       - uses: actions/checkout@v4
-      - name: Build and run host tests
+      - name: Run host test
+        working-directory: ports/${{ matrix.port }}
         run: |
-          gcc -std=c11 -Wall -Wextra -I firmware tests/host_test.c firmware/calc.c -o host_test
-          ./host_test
+          if [ -f tests/host_test.c ]; then
+            gcc -std=c11 -Wall -Wextra -pedantic -I. -I.. -o /tmp/host_test tests/host_test.c
+            /tmp/host_test
+          else
+            echo "no host_test.c"
+          fi
 
-  firmware-build:
-    name: Firmware build (STM32F103)
+  build-arm:
+    name: build-arm (${{ matrix.board }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - board: bluepill
+            port: stm32f103-bluepill
+          - board: stm32f4_discovery
+            port: stm32f407-discovery
+          - board: rp2040
+            port: rp2040-pico
+          - board: samd21_zero
+            port: samd21-zero
+          - board: nrf52840
+            port: nrf52840
     steps:
       - uses: actions/checkout@v4
-      - name: Install GNU Arm toolchain
+      - name: Install arm-none-eabi-gcc
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi make
-      - name: Build firmware
-        run: make
-      - name: "Show size (budget: ~18.2 KiB flash of 64 KiB)"
+          sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi make
+      - name: Build
+        working-directory: ports/${{ matrix.port }}
         run: |
-          ls -lh build/
-          arm-none-eabi-size build/PillOS.elf
+          make clean || true
+          make
+
+  build-avr:
+    name: build-avr (uno)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install avr-gcc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-avr avr-libc binutils-avr make
+      - name: Build
+        working-directory: ports/atmega328p-uno
+        run: |
+          make clean || true
+          make

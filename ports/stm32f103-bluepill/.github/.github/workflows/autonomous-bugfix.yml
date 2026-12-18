@@ -1,0 +1,52 @@
+name: Autonomous Bugfix Gate
+
+# Human approval gate: applying the `autonomous-fix` label (only users
+# with triage/write permission can label) marks an issue as explicitly
+# approved for autonomous fixing. This workflow validates readiness and
+# posts the exact /oc instruction; the fix itself runs via
+# opencode-trigger.yml when a maintainer comments it. Nothing merges
+# automatically — every fix lands as a reviewable PR on its own branch.
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  gate:
+    if: ${{ github.event.label.name == 'autonomous-fix' && vars.OPENCODE_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate readiness and instruct
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const issue = context.payload.issue;
+            const body = issue.body || '';
+
+            const checks = [];
+            checks.push([body.trim().length >= 200, 'issue describes the bug with steps/expected-vs-actual (≥200 chars)']);
+            const mentioned = [...body.matchAll(/(firmware|tests|tools|docs)\/[\w./-]+/g)].map(m => m[0]);
+            const existing = mentioned.filter(f => fs.existsSync(f));
+            checks.push([mentioned.length === 0 || existing.length > 0,
+              mentioned.length ? `referenced files exist (${existing.join(', ') || 'none found — check paths'})` : 'no file paths referenced (agent will have to locate the bug)']);
+            checks.push([!/TODO|TBD|maybe|unclear/i.test(body), 'no vague/TODO language detected']);
+
+            try {
+              await github.rest.issues.createLabel({ owner, repo, name: 'bugfix-in-progress', color: 'fbca04', description: 'Autonomous fix approved and in progress' });
+            } catch (e) { /* label already exists */ }
+            await github.rest.issues.addLabels({ owner, repo, issue_number: issue.number, labels: ['bugfix-in-progress'] });
+
+            const lines = ['## Autonomous bugfix gate', '',
+              'A maintainer applied `autonomous-fix` — this issue is approved for an autonomous attempt.', '',
+              'Readiness checks:', ...checks.map(([ok, text]) => `- ${ok ? '✅' : '⚠️'} ${text}`), '',
+              'To start the fix, a maintainer comments:',
+              '', '```', '/oc Fix this bug with a minimal change on a dedicated branch, add a regression test (host tests where the module is portable), run the build and tests, and open a PR. Do not merge.', '```', '',
+              'The resulting PR is reviewed like any other — CI must pass and a human merges. If the issue turns out ambiguous or hardware-only, the agent should stop and comment instead of pushing a guess.'];
+            await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: lines.join('\n') });

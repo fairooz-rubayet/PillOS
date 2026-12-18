@@ -1,18 +1,12 @@
-# Build output (firmware binaries are attached to GitHub Releases instead)
-build/
-
-# Host test binary
-host_test
-host_test.exe
-
-# Toolchain / editor noise
+﻿# Build artifacts
 *.o
-*.d
 *.elf
 *.bin
 *.hex
 *.map
-.vscode/
-.idea/
-__pycache__/
-*.log
+*.uf2
+*.lst
+build/
+**/build/
+.DS_Store
+Thumbs.db

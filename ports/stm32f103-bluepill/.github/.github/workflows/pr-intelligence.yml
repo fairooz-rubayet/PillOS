@@ -1,0 +1,68 @@
+name: PR Intelligence
+
+# Static, secret-free PR summary: changed-file risk map, test-change and
+# marker/secret-pattern findings, posted as ONE updating comment.
+# AI review is on demand via /oc (see opencode-trigger.yml) — this job
+# never executes PR code and needs no API key.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-intelligence-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  summarize:
+    name: PR summary comment
+    runs-on: ubuntu-latest
+    steps:
+      - name: Analyze changed files and comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const marker = '<!-- pr-intelligence -->';
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request.number;
+            const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr });
+
+            const critical = [], firmware = [], tests = [], workflows = [], other = [];
+            const markers = [], secretHints = [];
+            const secretRe = /(api[_-]?key|secret|password|passwd|access[_-]?token)\s*[:=]\s*['"][^'"]{8,}['"]/i;
+
+            for (const f of files) {
+              if (/^firmware\/(kernel|port|startup_stm32f103|stm32f103)\./.test(f.filename) || f.filename === 'firmware/stm32f103.ld' || f.filename === 'firmware/config.h') critical.push(f.filename);
+              else if (/^firmware\/.*\.(c|h)$/.test(f.filename)) firmware.push(f.filename);
+              else if (/^tests\//.test(f.filename)) tests.push(f.filename);
+              else if (/^\.github\/workflows\//.test(f.filename)) workflows.push(f.filename);
+              else other.push(f.filename);
+
+              for (const line of (f.patch || '').split('\n')) {
+                if (!line.startsWith('+') || line.startsWith('+++')) continue;
+                if (!f.filename.endsWith('.md') && !line.includes('.test(') && !line.includes('markers added') && /\b(TODO|FIXME|XXX|HACK)\b/.test(line)) markers.push(f.filename);
+                if (secretRe.test(line)) secretHints.push(f.filename); // filename only — never echo the line
+              }
+            }
+
+            const lines = [marker, '## PR Intelligence (static summary)', '',
+              `Changed files: **${files.length}** (firmware: ${firmware.length}, tests: ${tests.length}, workflows: ${workflows.length}, other: ${other.length})`, ''];
+            if (critical.length) lines.push(`⚠️ **High-risk areas touched — extra scrutiny warranted:** ${critical.map(f => '`' + f + '`').join(', ')}`, '');
+            if (firmware.length && !tests.length) lines.push('🧪 Firmware changed with **no test changes**. If the module is host-testable (`calc`, `ringbuf`), add/extend `tests/host_test.c`. Hardware-bound paths: state that explicitly in the PR description.', '');
+            if (workflows.length) lines.push(`⚙️ Workflow files changed: ${workflows.map(f => '`' + f + '`').join(', ')} — check least-privilege \`permissions:\` (see docs/SECURITY_MODEL.md).`, '');
+            if (markers.length) lines.push(`📌 TODO/FIXME-style markers added in: ${[...new Set(markers)].map(f => '`' + f + '`').join(', ')}`, '');
+            if (secretHints.length) lines.push(`🚨 Possible hardcoded secret pattern in added lines of: ${[...new Set(secretHints)].map(f => '`' + f + '`').join(', ')} — values intentionally not shown. Rotate if real.`, '');
+            lines.push('CI (host tests + firmware build) runs separately. For an AI review, a maintainer can comment `/oc review this PR`. This comment is updated in place on every push.');
+
+            const body = lines.join('\n');
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr });
+            const existing = comments.find(c => c.user.type === 'Bot' && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number: pr, body });
+            }
