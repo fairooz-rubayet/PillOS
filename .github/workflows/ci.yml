@@ -25,7 +25,8 @@ jobs:
         working-directory: ports/${{ matrix.port }}
         run: |
           if [ -f tests/host_test.c ]; then
-            gcc -std=c11 -Wall -Wextra -pedantic -I. -I.. -o /tmp/host_test tests/host_test.c
+            gcc -std=c11 -Wall -Wextra -pedantic -I firmware \
+              tests/host_test.c firmware/calc.c -o /tmp/host_test
             /tmp/host_test
           else
             echo "no host_test.c"
