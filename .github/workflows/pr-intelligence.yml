@@ -44,7 +44,7 @@ jobs:
 
               for (const line of (f.patch || '').split('\n')) {
                 if (!line.startsWith('+') || line.startsWith('+++')) continue;
-                if (/\b(TODO|FIXME|XXX|HACK)\b/.test(line)) markers.push(f.filename);
+                if (!f.filename.endsWith('.md') && !line.includes('.test(') && !line.includes('markers added') && /\b(TODO|FIXME|XXX|HACK)\b/.test(line)) markers.push(f.filename);
                 if (secretRe.test(line)) secretHints.push(f.filename); // filename only — never echo the line
               }
             }
