@@ -17,7 +17,13 @@
 Static workflows (CI, PR/issue intelligence, weekly audit) need **nothing** —
 they start working as soon as this lands on `main`.
 
-For `/oc` AI features:
+> **Current configuration (owner decision): GitHub AI is OFF.**
+> `OPENCODE_ENABLED` is intentionally unset — no API key, no cloud AI cost.
+> The agents work fully locally in OpenCode on your own machine, and the
+> static workflows above run free on GitHub. Follow the steps below only if
+> you later decide you want `/oc` AI comments on GitHub.
+
+For `/oc` AI features (optional, currently disabled by design):
 
 1. **Secret:** Settings → Secrets and variables → Actions → *New repository
    secret* → name `ANTHROPIC_API_KEY`, value your Anthropic API key.
