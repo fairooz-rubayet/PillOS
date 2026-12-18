@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Project-wide guardrails for any agent working in this repo.
+  // Agent-specific rules in .opencode/agents/*.md refine these.
+  "permissions": [
+    { "action": "shell", "resource": "gh pr merge*", "effect": "deny" },
+    { "action": "shell", "resource": "git push --force*", "effect": "deny" },
+    { "action": "shell", "resource": "*flash*.ps1*", "effect": "deny" },
+    { "action": "shell", "resource": "make flash*", "effect": "deny" }
+  ]
+}
