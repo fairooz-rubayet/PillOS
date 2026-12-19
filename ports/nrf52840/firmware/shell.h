@@ -3,7 +3,7 @@
  *
  * Line editing with backspace, Tab completion of command names,
  * up/down arrow history, and a small built-in command set:
- * help about version info tasks led uptime mem monitor echo calc clear
+ * help about version info tasks led uptime mem echo calc clear
  * oled reboot
  */
 #ifndef PILLOS_SHELL_H
