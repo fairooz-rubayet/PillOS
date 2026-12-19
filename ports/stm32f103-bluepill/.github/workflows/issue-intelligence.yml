@@ -52,10 +52,10 @@ jobs:
             const body = [
               '## Issue triage (automated, static)',
               '',
-              files.length ? `Likely relevant files: ${files.map(f => '`' + f + '`').join(', ')}` : 'No obvious code area matched — a maintainer will route this manually.',
+              files.length ? `Likely relevant files: ${files.map(f => '`' + f + '`').join(', ')}` : 'No obvious code area matched, a maintainer will route this manually.',
               '',
               vague ? '⚠️ This report is brief. To speed up resolution, please add: what you ran/exact steps, expected vs actual behavior, serial/boot log if firmware-related, and your build method (`python tools/build.py` / `make` / prebuilt release).' : 'Suggested next step: a maintainer confirms reproduction, then the fix should ship with a regression test where the module is host-testable (`calc`/`ringbuf`); hardware-only paths should say so explicitly.',
               '',
-              'For an AI-assisted investigation, a maintainer can comment `/oc investigate this issue` — implementation happens only on clear, approved issues and always via a reviewable PR (never auto-merged).',
+              'For an AI-assisted investigation, a maintainer can comment `/oc investigate this issue`, implementation happens only on clear, approved issues and always via a reviewable PR (never auto-merged).',
             ].join('\n');
             await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body });

@@ -17,5 +17,5 @@ Assume the current design is wrong until proven otherwise. Attack:
 
 For each weakness: the concrete failure scenario, file:line evidence, and
 the cheapest mitigation that preserves the no-heap, readable-kernel design.
-Use `git log/blame` before criticizing a decision — explain why it was made.
+Use `git log/blame` before criticizing a decision, explain why it was made.
 Read-only: no edits.

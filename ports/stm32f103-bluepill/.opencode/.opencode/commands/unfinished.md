@@ -12,7 +12,7 @@ Discover unfinished or abandoned work in: $ARGUMENTS
    against the code: which items exist, which are stubs, which are absent?
 3. Hunt config switches in `firmware/config.h` that nothing reads, and
    firmware functions unreachable from `main.c` (verify with full-tree
-   grep before calling anything dead — never recommend deletion on
+   grep before calling anything dead, never recommend deletion on
    suspicion alone).
 4. Use `git log` to find work started and silently dropped.
 

@@ -15,13 +15,13 @@ mini computer: a real preemptive kernel, an interactive shell with line
 editing and tab completion, a heartbeat LED, and an optional OLED dashboard.
 
 If you are looking for a small, bare-metal **STM32 Blue Pill RTOS-style
-example you can actually read end to end** — a tiny preemptive OS for the
+example you can actually read end to end**, a tiny preemptive OS for the
 STM32F103 (ARM Cortex-M3 @ 72 MHz) with no HAL, no CMSIS and no STM32Cube
-dependency — this is it: one `Makefile` (or the included Python builder),
+dependency, this is it: one `Makefile` (or the included Python builder),
 the GNU Arm toolchain, and readable C11 you can take apart.
 
 > **Project website & live overview:** <https://fairooz-rubayet.github.io/PillOS/>
-> — boot log, feature tour, the full six-port PillOS family, quick start and
+>, boot log, feature tour, the full six-port PillOS family, quick start and
 > FAQ. Prebuilt `PillOS.bin`/`.hex` binaries are in
 > [GitHub Releases](../../releases) if you want to flash without building.
 
@@ -58,7 +58,7 @@ pill>
 ## The PillOS family
 
 This Blue Pill (F103) port is one of six. Same kernel policy, same shell,
-board layer rewritten per chip — each port is compile-verified,
+board layer rewritten per chip, each port is compile-verified,
 host-tested, and shipped with prebuilt release binaries:
 
 | Board | Chip | Repo | Flash this port |
@@ -72,7 +72,7 @@ host-tested, and shipped with prebuilt release binaries:
 
 Not covered (yet): ESP32/ESP8266 and similar parts need multi-GB vendor
 SDKs (ESP-IDF, Xtensa toolchain) rather than the single bare-metal
-toolchain every port above uses — that's the roadmap, not a weekend port.
+toolchain every port above uses, that's the roadmap, not a weekend port.
 The kernel/shell core is structured so a new Cortex-M port is mostly a
 new `board.c`/`uart.c`/`startup` triple; see
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
@@ -119,7 +119,7 @@ new `board.c`/`uart.c`/`startup` triple; see
 
 ### Wiring
 
-**Serial console (USART1)** — USB-TTL adapter:
+**Serial console (USART1)**, USB-TTL adapter:
 
 | Blue Pill | Adapter |
 |---|---|
@@ -127,7 +127,7 @@ new `board.c`/`uart.c`/`startup` triple; see
 | PA10 (RX) | TX |
 | GND | GND |
 
-> Most ST-Link clones also expose a virtual COM port — if yours does, you
+> Most ST-Link clones also expose a virtual COM port, if yours does, you
 > can use this same PA9/PA10 wiring through it.
 
 **ST-Link flashing (SWD):** SWDIO → PA13, SWCLK → PA14, GND → GND, 3.3 V → 3.3 V.
@@ -155,7 +155,7 @@ cmake -S . -B build && cmake --build build
 Output lands in `build/`: `PillOS.elf`, `PillOS.bin`, `PillOS.hex`.
 
 Want a prebuilt binary instead? Grab `PillOS.bin`/`.hex` from the
-[latest GitHub Release](../../releases) — no toolchain needed.
+[latest GitHub Release](../../releases), no toolchain needed.
 
 ### 3. Flash
 
@@ -253,7 +253,7 @@ so this is optional headroom for your own code.
 
 ## Design notes & limitations (honest list)
 
-- **No heap, no filesystem, no networking** — intentional. PillOS is a
+- **No heap, no filesystem, no networking**, intentional. PillOS is a
   teaching-sized kernel: every byte of RAM is statically accounted for.
   printf (newlib-nano) may use a little heap internally via `_sbrk`.
 - **Console is single-owner in practice.** The shell owns UART output;
@@ -261,7 +261,7 @@ so this is optional headroom for your own code.
   (fine for logging, messy for full-screen UIs).
 - **1 ms tick, 10 ms slices.** Latency-sensitive work can use
   `kernel_yield()` / `kernel_delay_ms(0)` for cooperative-style hand-off.
-- **Tasks that return are parked forever** (cannot be restarted) — a
+- **Tasks that return are parked forever** (cannot be restarted), a
   deliberate simplification for a static kernel.
 - Tick counter wraps after ~49 days, like most embedded uptime counters.
 - 64 KiB flash layout by default (see the 128K note above).
@@ -274,10 +274,10 @@ Full rationale, scheduler mechanics, and memory map:
 | Symptom | Likely cause |
 |---|---|
 | Nothing at all on serial | TX/RX not crossed, wrong baud (115200 8N1), BOOT0 still =1 (stuck in bootloader), or adapter is 5 V-side only. Swap TX/RX, check GND. |
-| Garbled text | Clock fallback: core clock line says `8 MHz (HSI fallback...)` — your clone may lack the 8 MHz crystal. UART follows the detected clock, so set the terminal to 115200 regardless and check the boot line. |
+| Garbled text | Clock fallback: core clock line says `8 MHz (HSI fallback...)`, your clone may lack the 8 MHz crystal. UART follows the detected clock, so set the terminal to 115200 regardless and check the boot line. |
 | Board doesn't run after DFU flash | BOOT0=1 still set, or flashed `.bin` at wrong address (use `0x08000000`). |
-| `led blink` has no visible effect | You're looking at the wrong LED — PillOS drives the onboard **PC13** LED. |
-| OLED blank but boot says "detected" | Check SCL/SDA aren't swapped (PB6=SCL, PB7=SDA) and the module is a **3.3 V** I2C SSD1306 at `0x3C` (some are `0x3D` — change `OLED_ADDR_WRITE` in `oled.c`). |
+| `led blink` has no visible effect | You're looking at the wrong LED, PillOS drives the onboard **PC13** LED. |
+| OLED blank but boot says "detected" | Check SCL/SDA aren't swapped (PB6=SCL, PB7=SDA) and the module is a **3.3 V** I2C SSD1306 at `0x3C` (some are `0x3D`, change `OLED_ADDR_WRITE` in `oled.c`). |
 
 ## Roadmap ideas
 
@@ -318,10 +318,10 @@ targets the official part's 64 KiB flash / 20 KiB RAM; PillOS itself uses
 clones (see [Configuration](#configuration)).
 
 **Do I need STM32Cube, HAL or CMSIS to build PillOS?**
-No. PillOS has zero vendor dependencies — only `arm-none-eabi-gcc` plus
+No. PillOS has zero vendor dependencies, only `arm-none-eabi-gcc` plus
 make/CMake, or the included dependency-free `python tools/build.py`.
 
-**PillOS vs FreeRTOS — what's the difference?**
+**PillOS vs FreeRTOS, what's the difference?**
 FreeRTOS is a full-featured production RTOS (queues, semaphores, timers,
 large ecosystem). PillOS is a deliberately tiny, readable teaching kernel:
 fixed task table, static stacks, no heap in the kernel, and source you can
@@ -335,8 +335,8 @@ ST-Link, open a serial terminal at 115200 baud 8N1, and type `help` at the
 `pill>` prompt. Full wiring is in [Hardware](#hardware) above.
 
 **Is PillOS free to use?**
-Yes — MIT licensed, including commercial use with attribution.
+Yes, MIT licensed, including commercial use with attribution.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Use it, fork it, put it on your fridge.
+MIT, see [LICENSE](LICENSE). Use it, fork it, put it on your fridge.

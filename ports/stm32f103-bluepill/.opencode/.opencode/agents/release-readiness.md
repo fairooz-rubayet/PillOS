@@ -1,5 +1,5 @@
 ---
-description: Release gate for PillOS — build, host tests, size budget, config/docs consistency before a tag. Read-only.
+description: Release gate for PillOS, build, host tests, size budget, config/docs consistency before a tag. Read-only.
 mode: subagent
 color: "#ffa657"
 permissions:

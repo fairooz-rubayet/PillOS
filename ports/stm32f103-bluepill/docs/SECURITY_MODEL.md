@@ -1,11 +1,11 @@
-# Security Model — autonomous engineering system
+# Security Model, autonomous engineering system
 
 ## Principles
 
 1. **Least privilege per workflow.** Every workflow declares top-level
    `permissions:`; jobs get only what their step needs (table below).
 2. **Static before AI.** Always-on automation (CI, PR/issue intelligence,
-   weekly audit) uses no secrets and executes no PR code — it reads patches
+   weekly audit) uses no secrets and executes no PR code, it reads patches
    through the GitHub API.
 3. **AI on explicit human invocation only.** OpenCode-in-Actions runs solely
    on `/oc` comments or the `autonomous-fix` label, both of which require
@@ -22,12 +22,12 @@
 
 | Workflow | contents | pull-requests | issues | id-token |
 |---|---|---|---|---|
-| ci.yml | read | — | — | — |
-| pr-intelligence.yml | read | write (comment) | — | — |
-| issue-intelligence.yml | read | — | write (labels/comment) | — |
-| weekly-audit.yml | read | — | write (deduped issue) | — |
+| ci.yml | read |, |, |, |
+| pr-intelligence.yml | read | write (comment) |, |, |
+| issue-intelligence.yml | read |, | write (labels/comment) |, |
+| weekly-audit.yml | read |, | write (deduped issue) |, |
 | opencode-trigger.yml | write (branch/PR flow) | write | write | write (action token exchange) |
-| autonomous-bugfix.yml | read | — | write (labels/comment) | — |
+| autonomous-bugfix.yml | read |, | write (labels/comment) |, |
 
 `opencode-trigger` is the only write-capable AI workflow, and the upstream
 action asserts the triggering commenter's permissions before acting.
@@ -36,8 +36,7 @@ Keep its model/secret scope minimal; rotate `ANTHROPIC_API_KEY` it uses.
 ## Threat notes (specific to this repo)
 
 - **Fork PRs:** `pull_request` events on forks receive a read-only token and
-  no secrets; CI compiles the code (build only, no credentials present) —
-  review workflows before adding any step that executes PR code with secrets.
+  no secrets; CI compiles the code (build only, no credentials present), review workflows before adding any step that executes PR code with secrets.
 - **Prompt injection via issue/PR text:** `/oc` prompts come from issue
   bodies/comments. Mitigation: only maintainers can trigger (action asserts
   permissions), the agent works on a branch and opens a PR (no direct push
@@ -47,7 +46,7 @@ Keep its model/secret scope minimal; rotate `ANTHROPIC_API_KEY` it uses.
   input on-device. The `security` agent and `/failure-test` target bounds
   and overflow there; findings are host-testable for `calc`/`ringbuf` only.
 - **Supply chain:** Actions are pinned to major versions (`@v4`/`@v5`/`@v7`,
-  `sst/opencode/github@latest` per upstream guidance — pin to a SHA once
+  `sst/opencode/github@latest` per upstream guidance, pin to a SHA once
   your runner policy demands it and bump deliberately).
 
 ## Residual risk (accepted, documented)

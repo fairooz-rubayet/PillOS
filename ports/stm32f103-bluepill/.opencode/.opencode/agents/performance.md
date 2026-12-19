@@ -1,5 +1,5 @@
 ---
-description: Performance analysis for PillOS firmware — flash/RAM budgets, scheduler tick cost, driver efficiency. Read-only except build/test commands.
+description: Performance analysis for PillOS firmware, flash/RAM budgets, scheduler tick cost, driver efficiency. Read-only except build/test commands.
 mode: subagent
 color: "#d29922"
 permissions:
@@ -34,7 +34,7 @@ Method:
 - Only recommend changes with measurable effect and a before/after number;
   say "not measurable on host" for interrupt-path claims instead of guessing.
 - Flag computations in hot paths (shell parsing, OLED refresh, calc) and
-  memory growth (stack pool is a fixed 12 KiB reservation — check `config.h`).
+  memory growth (stack pool is a fixed 12 KiB reservation, check `config.h`).
 - Never trade correctness or `-Werror` cleanliness for micro-gains, and
   never weaken the static-allocation design (no heap in kernel) for speed.
 

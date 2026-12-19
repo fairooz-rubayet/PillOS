@@ -4,11 +4,11 @@
 PillOS uses an original red-capsule mark inspired by the *feeling* of retro-futuristic / industrial cyberpunk capsule iconography (rebellious, technical, minimal). **It is not the AKIRA logo and does not copy/trace AKIRA artwork, lettering, or composition.**
 
 ## Logo assets (`assets/logo/`)
-- `pillos-logo.svg` — primary logo (capsule mark + `PILL OS` wordmark)
-- `pillos-mark.svg` — standalone capsule mark (icon/avatar/favicon source)
-- `pillos-mark-mono.svg` — monochrome mark
-- `social-preview.svg` — social/OG preview card
-- `logo.svg`, `logo-mark.svg`, `favicon.svg` — hub legacy assets (kept)
+- `pillos-logo.svg`, primary logo (capsule mark + `PILL OS` wordmark)
+- `pillos-mark.svg`, standalone capsule mark (icon/avatar/favicon source)
+- `pillos-mark-mono.svg`, monochrome mark
+- `social-preview.svg`, social/OG preview card
+- `logo.svg`, `logo-mark.svg`, `favicon.svg`, hub legacy assets (kept)
 
 ## Color
 - Background / black: `#0A0A0A`
@@ -25,7 +25,7 @@ PillOS uses an original red-capsule mark inspired by the *feeling* of retro-futu
 ## Usage
 - Prefer red-on-dark or off-white-on-dark. Use monochrome for single-color contexts.
 - Keep clear space around the mark (at least the capsule corner radius).
-- Minimum size: mark should remain legible at 24px (favicon) — the circuit trace is simplified for this.
+- Minimum size: mark should remain legible at 24px (favicon), the circuit trace is simplified for this.
 - Use SVG as source of truth.
 
 ## Don't

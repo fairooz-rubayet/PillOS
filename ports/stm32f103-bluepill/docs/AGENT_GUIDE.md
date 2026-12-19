@@ -1,4 +1,4 @@
-# Agent Guide — using the PillOS engineering team
+# Agent Guide, using the PillOS engineering team
 
 Run OpenCode from the repo root (`opencode` in the TUI, or `opencode run`
 headlessly). Project agents/commands are discovered automatically from
@@ -19,7 +19,7 @@ Review my current diff with the code-reviewer subagent.
 Or switch primary agent with the orchestrator in charge:
 
 ```text
-Orchestrate: add a `ps`-style task CPU accounting — delegate, build, test, and summarize evidence.
+Orchestrate: add a `ps`-style task CPU accounting, delegate, build, test, and summarize evidence.
 ```
 
 ## Commands (type in the TUI)
@@ -41,22 +41,22 @@ Orchestrate: add a `ps`-style task CPU accounting — delegate, build, test, and
 Commands accept free-text `$ARGUMENTS`; omitting the argument runs the
 general version of the task.
 
-## On GitHub (after setup — docs/SETUP_GUIDE.md)
+## On GitHub (after setup, docs/SETUP_GUIDE.md)
 
 ```text
-/oc review this PR          (PR comment — AI review summary)
-/oc investigate this issue  (issue comment — analysis; fix attempt only when clear)
+/oc review this PR          (PR comment, AI review summary)
+/oc investigate this issue  (issue comment, analysis; fix attempt only when clear)
 /oc fix this bug, add a regression test, open a PR, do not merge
 ```
 
 `/oc audit`, `/oc security`, `/oc challenge`, `/oc test-gap`, `/oc optimize`
-work the same way as issue/PR comments — the prompt after `/oc` is free text
+work the same way as issue/PR comments, the prompt after `/oc` is free text
 sent to the repo's configured OpenCode agents.
 
 ## Ground rules (enforced in prompts + permissions)
 
 - No fabricated test results: every agent must show commands it actually ran.
-- No merges, force-pushes, or flashing — denied in `opencode.jsonc`.
+- No merges, force-pushes, or flashing, denied in `opencode.jsonc`.
 - "Unused" requires whole-tree reference checks; hardware-bound code is
   never declared tested from the host.
 - Trivial work never spawns multiple agents (orchestrator decides).

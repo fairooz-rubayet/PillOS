@@ -6,7 +6,7 @@ subagent: true
 
 Perform a security assessment scoped to: $ARGUMENTS
 
-1. Run `python tools/audit_repo.py` — report secret-pattern findings by
+1. Run `python tools/audit_repo.py`, report secret-pattern findings by
    file:line only; never reproduce a secret value.
 2. Audit input handling: UART/shell parsing (`shell.c`, `calc.c`,
    `ringbuf.h`) for bounds, overflow, and malformed-input behavior that a

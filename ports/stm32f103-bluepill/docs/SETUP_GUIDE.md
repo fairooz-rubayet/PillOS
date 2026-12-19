@@ -1,24 +1,23 @@
-# Setup Guide — PillOS autonomous engineering system
+# Setup Guide, PillOS autonomous engineering system
 
 ## Local (OpenCode in this repo)
 
 1. Install OpenCode: follow https://opencode.ai/docs (CLI/TUI).
 2. Clone and enter the repo; agents/commands are auto-discovered from
-   `.opencode/` — try `/audit firmware` or ask: *"Use the security
+   `.opencode/`, try `/audit firmware` or ask: *"Use the security
    subagent to audit the shell input handling."*
 3. Tools the agents shell out to (already required by PillOS itself):
    GNU Arm toolchain (`arm-none-eabi-gcc`), `gcc`, `make`, Python 3.
    Verify: `python tools/build.py` and the host test build in AGENTS.md.
 4. Optional: configure your model/provider per https://opencode.ai/docs/config
-   (agents intentionally pin no model — they inherit your session model).
+   (agents intentionally pin no model, they inherit your session model).
 
 ## GitHub (one-time, ~5 minutes)
 
-Static workflows (CI, PR/issue intelligence, weekly audit) need **nothing** —
-they start working as soon as this lands on `main`.
+Static workflows (CI, PR/issue intelligence, weekly audit) need **nothing**, they start working as soon as this lands on `main`.
 
 > **Current configuration (owner decision): GitHub AI is OFF.**
-> `OPENCODE_ENABLED` is intentionally unset — no API key, no cloud AI cost.
+> `OPENCODE_ENABLED` is intentionally unset, no API key, no cloud AI cost.
 > The agents work fully locally in OpenCode on your own machine, and the
 > static workflows above run free on GitHub. Follow the steps below only if
 > you later decide you want `/oc` AI comments on GitHub.
@@ -55,14 +54,14 @@ gh run watch            # then download/check the audit artifacts
 |---|---|
 | `/oc` does nothing | `OPENCODE_ENABLED` not `true`, or secret missing. Check Actions tab for a skipped/filtered run of "OpenCode (/oc)". |
 | `/oc` job fails with auth errors | Wrong/expired `ANTHROPIC_API_KEY`, or model name in `OPENCODE_MODEL` invalid for that provider. |
-| PR intelligence comment missing | Workflow didn't run on `main` yet (workflows only trigger from the default branch) or PR from a fork without comment permission — check the run log. |
+| PR intelligence comment missing | Workflow didn't run on `main` yet (workflows only trigger from the default branch) or PR from a fork without comment permission, check the run log. |
 | Weekly audit issue not created | `dry_run=true`, findings = 0, or an open `[weekly-audit]` issue already exists (dedupe by design). Check artifacts first. |
 | Firmware build fails in CI but passes locally | Toolchain version drift: CI uses apt `gcc-arm-none-eabi`; compare `arm-none-eabi-gcc --version` locally vs the run log. |
-| Agent edits something unexpected locally | `opencode.jsonc` guardrails + per-agent permissions should have stopped merges/flashes; review `git diff` before committing — agents never commit on their own unless asked. |
+| Agent edits something unexpected locally | `opencode.jsonc` guardrails + per-agent permissions should have stopped merges/flashes; review `git diff` before committing, agents never commit on their own unless asked. |
 
 ## Updating the system
 
 Agents/commands reload live in OpenCode (no restart; `/reload` forces it).
-Workflow changes merge through PRs like any other change — `ci.yml` guards
+Workflow changes merge through PRs like any other change, `ci.yml` guards
 them. Re-run `python tools/audit_repo.py` after edits; it also flags
 workflows missing top-level `permissions:`.

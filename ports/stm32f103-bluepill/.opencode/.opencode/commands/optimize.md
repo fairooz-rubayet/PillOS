@@ -15,4 +15,4 @@ Find and implement a justified performance improvement in: $ARGUMENTS
    host-testable (`calc`, `ringbuf`), extend/add a host test first.
 4. Rebuild and re-run host tests; report before/after numbers. If the
    effect is not measurable from the host (interrupt-path code), say so
-   and stop — do not ship an unmeasurable "optimization".
+   and stop, do not ship an unmeasurable "optimization".

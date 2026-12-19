@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PillOS — Tiny Preemptive OS for STM32 Blue Pill (STM32F103C8T6)</title>
+  <title>PillOS, Tiny Preemptive OS for STM32 Blue Pill (STM32F103C8T6)</title>
   <meta name="description" content="PillOS is a tiny bare-metal preemptive operating system for the STM32 Blue Pill (STM32F103C8T6, Cortex-M3): round-robin kernel, UART shell, LED heartbeat and SSD1306 OLED. MIT, no HAL/CMSIS.">
   <meta name="keywords" content="PillOS, STM32 Blue Pill OS, STM32F103C8T6 operating system, tiny RTOS for STM32, bare metal OS STM32, STM32 Blue Pill RTOS, embedded operating system, Cortex-M3 kernel">
   <meta name="author" content="A J M Fairooz Rubayet">
@@ -13,15 +13,15 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' fill='%23e63946' text-anchor='middle'%3EP%3E%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PillOS">
-  <meta property="og:title" content="PillOS — Tiny Preemptive OS for STM32 Blue Pill">
+  <meta property="og:title" content="PillOS, Tiny Preemptive OS for STM32 Blue Pill">
   <meta property="og:description" content="Flash an STM32 Blue Pill (STM32F103C8T6) and boot into a mini computer: preemptive round-robin kernel, interactive UART shell, LED heartbeat, optional SSD1306 OLED. Bare-metal C11, MIT licensed.">
   <meta property="og:url" content="https://fairooz-rubayet.github.io/PillOS/">
   <meta property="og:image" content="https://fairooz-rubayet.github.io/PillOS/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="PillOS — tiny preemptive operating system for the STM32 Blue Pill">
+  <meta property="og:image:alt" content="PillOS, tiny preemptive operating system for the STM32 Blue Pill">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PillOS — Tiny Preemptive OS for STM32 Blue Pill">
+  <meta name="twitter:title" content="PillOS, Tiny Preemptive OS for STM32 Blue Pill">
   <meta name="twitter:description" content="Bare-metal preemptive OS for STM32F103C8T6 (Blue Pill): round-robin kernel, UART shell with tab completion, OLED dashboard. No HAL, no CMSIS. MIT.">
   <meta name="twitter:image" content="https://fairooz-rubayet.github.io/PillOS/social-preview.png">
   <style>
@@ -74,7 +74,7 @@
           {"@type":"Question","name":"What is PillOS?","acceptedAnswer":{"@type":"Answer","text":"PillOS is a tiny preemptive operating system written from scratch in C11 for the STM32 Blue Pill board (STM32F103C8T6, Cortex-M3 at 72 MHz). It has a real round-robin kernel with SysTick/PendSV context switching, an interactive UART shell, a heartbeat LED task and an optional SSD1306 OLED dashboard."}},
           {"@type":"Question","name":"Which STM32 Blue Pill does PillOS run on?","acceptedAnswer":{"@type":"Answer","text":"Any STM32F103C8T6 Blue Pill board, including common clones. The default build targets the official part's 64 KiB flash and 20 KiB RAM; PillOS itself uses about 18 KiB of flash, and the linker script can be adjusted for 128K-flash clones."}},
           {"@type":"Question","name":"Do I need STM32Cube, HAL or CMSIS to build PillOS?","acceptedAnswer":{"@type":"Answer","text":"No. PillOS has zero vendor dependencies. You only need the GNU Arm embedded toolchain (arm-none-eabi-gcc) plus make, CMake, or the included dependency-free Python builder (python tools/build.py)."}},
-          {"@type":"Question","name":"PillOS vs FreeRTOS — what is the difference?","acceptedAnswer":{"@type":"Answer","text":"FreeRTOS is a full-featured production RTOS with queues, semaphores, timers and a large ecosystem. PillOS is a deliberately tiny teaching-sized kernel: fixed task table, static stacks, no heap in the kernel, and readable source you can take apart end to end. Use FreeRTOS for production systems; use PillOS to learn how a preemptive kernel actually works."}},
+          {"@type":"Question","name":"PillOS vs FreeRTOS, what is the difference?","acceptedAnswer":{"@type":"Answer","text":"FreeRTOS is a full-featured production RTOS with queues, semaphores, timers and a large ecosystem. PillOS is a deliberately tiny teaching-sized kernel: fixed task table, static stacks, no heap in the kernel, and readable source you can take apart end to end. Use FreeRTOS for production systems; use PillOS to learn how a preemptive kernel actually works."}},
           {"@type":"Question","name":"How do I install PillOS on a Blue Pill?","acceptedAnswer":{"@type":"Answer","text":"Build with python tools/build.py (or download PillOS.bin/PillOS.hex from the GitHub release), flash it over USB DFU or ST-Link at 0x08000000, then open a serial terminal at 115200 baud 8N1 and type help at the pill> prompt."}},
           {"@type":"Question","name":"Is PillOS free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. PillOS is MIT licensed, so you can use, modify and redistribute it, including commercially, with attribution."}}
         ]
@@ -99,14 +99,14 @@
   </div>
 
   <h1><span class="prompt">pill&gt;</span> PillOS</h1>
-  <p class="tagline">A tiny preemptive operating system for the <strong>STM32 Blue Pill</strong>. Flash an STM32F103C8T6 and it boots into a mini computer: a real round-robin kernel, an interactive UART shell, a heartbeat LED and an optional OLED dashboard — no HAL, no CMSIS, no vendor SDK. Just readable bare-metal C11.</p>
+  <p class="tagline">A tiny preemptive operating system for the <strong>STM32 Blue Pill</strong>. Flash an STM32F103C8T6 and it boots into a mini computer: a real round-robin kernel, an interactive UART shell, a heartbeat LED and an optional OLED dashboard, no HAL, no CMSIS, no vendor SDK. Just readable bare-metal C11.</p>
 
   <div class="cta">
     <a class="btn primary" href="https://github.com/fairooz-rubayet/PillOS/releases/latest">Download PillOS v1.0.0</a>
     <a class="btn ghost" href="https://github.com/fairooz-rubayet/PillOS#quick-start">Quick start guide</a>
     <a class="btn ghost" href="ARCHITECTURE.md">Kernel architecture docs</a>
   </div>
-  <p><span class="ok">●</span> Prebuilt <code>.bin</code>/<code>.hex</code> in every GitHub Release — no toolchain needed to try it.</p>
+  <p><span class="ok">●</span> Prebuilt <code>.bin</code>/<code>.hex</code> in every GitHub Release, no toolchain needed to try it.</p>
 
   <section aria-labelledby="boot">
     <h2 id="boot">What boot looks like</h2>
@@ -128,17 +128,17 @@ led blinking every 200 ms</pre>
   <section aria-labelledby="features">
     <h2 id="features">Features</h2>
     <div class="grid">
-      <div class="card"><h3>Preemptive round-robin kernel</h3><p>SysTick time slices, PendSV context switches on PSP, blocking delays and yield — written from scratch for Cortex-M3 in <code>kernel.c</code>/<code>port.c</code>.</p></div>
+      <div class="card"><h3>Preemptive round-robin kernel</h3><p>SysTick time slices, PendSV context switches on PSP, blocking delays and yield, written from scratch for Cortex-M3 in <code>kernel.c</code>/<code>port.c</code>.</p></div>
       <div class="card"><h3>Interactive UART shell</h3><p>Line editing, arrow-key history and Tab completion. Commands: <code>help</code>, <code>tasks</code>, <code>mem</code>, <code>info</code>, <code>calc</code>, <code>led</code>, <code>oled</code>, <code>uptime</code>, <code>reboot</code> and more.</p></div>
       <div class="card"><h3>Static everything</h3><p>Fixed task table and a bump-allocated stack pool painted with <code>0xA5A5A5A5</code> for stack high-water marks. No heap in the kernel, so memory behaviour is predictable.</p></div>
       <div class="card"><h3>Zero vendor dependencies</h3><p>No CMSIS, no STM32Cube. A minimal register-map header and <code>arm-none-eabi-gcc</code> are all you need. Builds in ~18 KiB flash.</p></div>
       <div class="card"><h3>Optional SSD1306 OLED</h3><p>Bit-banged I2C dashboard (uptime, task count, LED mode, tick). No display plugged in? The driver probes the bus and idles politely.</p></div>
-      <div class="card"><h3>Host-tested modules</h3><p>The calculator and ring buffer are pure C with 52 host tests (<code>tests/host_test.c</code>) that run on any PC — no hardware required.</p></div>
+      <div class="card"><h3>Host-tested modules</h3><p>The calculator and ring buffer are pure C with 52 host tests (<code>tests/host_test.c</code>) that run on any PC, no hardware required.</p></div>
     </div>
   </section>
 
   <section aria-labelledby="family">
-    <h2 id="family">The PillOS family — six ports, one kernel policy</h2>
+    <h2 id="family">The PillOS family, six ports, one kernel policy</h2>
     <p>Same scheduler policy and shell on every port; the board layer is rewritten per chip. Each port is compile-verified, host-tested and shipped with prebuilt release binaries.</p>
     <table>
       <tr><th>Board</th><th>Chip</th><th>Repository</th></tr>
@@ -154,7 +154,7 @@ led blinking every 200 ms</pre>
 
   <section aria-labelledby="quickstart">
     <h2 id="quickstart">Quick start (60 seconds)</h2>
-    <pre># 1. Build — pick one
+    <pre># 1. Build, pick one
 python tools/build.py
 # or: make
 # or: cmake -S . -B build &amp;&amp; cmake --build build
@@ -169,10 +169,10 @@ python tools/build.py
     <h2 id="faq">Frequently asked questions</h2>
     <details><summary>What is PillOS?</summary><p>PillOS is a tiny preemptive operating system written from scratch in C11 for the STM32 Blue Pill (STM32F103C8T6, Cortex-M3 @ 72 MHz): round-robin kernel, interactive UART shell, heartbeat LED and optional SSD1306 OLED dashboard.</p></details>
     <details><summary>Which STM32 Blue Pill does PillOS run on?</summary><p>Any STM32F103C8T6 Blue Pill, including common clones. Default build: 64 KiB flash / 20 KiB RAM; PillOS uses ~18 KiB flash, and the linker script adjusts easily for 128K-flash clones.</p></details>
-    <details><summary>Do I need STM32Cube, HAL or CMSIS?</summary><p>No — zero vendor dependencies. Only <code>arm-none-eabi-gcc</code> plus make/CMake or the included Python builder.</p></details>
-    <details><summary>PillOS vs FreeRTOS — what's the difference?</summary><p>FreeRTOS is a full production RTOS (queues, semaphores, timers, ecosystem). PillOS is a deliberately tiny, readable teaching kernel: static tasks/stacks, no kernel heap, end-to-end inspectable. Production → FreeRTOS; learning how kernels work → PillOS.</p></details>
+    <details><summary>Do I need STM32Cube, HAL or CMSIS?</summary><p>No, zero vendor dependencies. Only <code>arm-none-eabi-gcc</code> plus make/CMake or the included Python builder.</p></details>
+    <details><summary>PillOS vs FreeRTOS, what's the difference?</summary><p>FreeRTOS is a full production RTOS (queues, semaphores, timers, ecosystem). PillOS is a deliberately tiny, readable teaching kernel: static tasks/stacks, no kernel heap, end-to-end inspectable. Production → FreeRTOS; learning how kernels work → PillOS.</p></details>
     <details><summary>How do I install PillOS?</summary><p>Build with <code>python tools/build.py</code> or download a prebuilt binary from the <a href="https://github.com/fairooz-rubayet/PillOS/releases/latest">latest GitHub Release</a>, flash at <code>0x08000000</code> (DFU or ST-Link), open 115200 8N1 serial and type <code>help</code>.</p></details>
-    <details><summary>Is PillOS free?</summary><p>Yes — MIT licensed, including commercial use with attribution.</p></details>
+    <details><summary>Is PillOS free?</summary><p>Yes, MIT licensed, including commercial use with attribution.</p></details>
   </section>
 
   <section aria-labelledby="project">

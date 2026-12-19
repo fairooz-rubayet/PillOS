@@ -50,12 +50,12 @@ jobs:
             const { owner, repo } = context.repo;
             const report = fs.readFileSync('audit-report.md', 'utf8');
             const total = (report.match(/Total findings: (\d+)/) || [])[1] || '0';
-            if (total === '0') { core.info('Audit clean — no issue created.'); return; }
+            if (total === '0') { core.info('Audit clean, no issue created.'); return; }
             const marker = '[weekly-audit]';
             const dup = await github.rest.search.issuesAndPullRequests({
               q: `repo:${owner}/${repo} is:issue is:open in:title "${marker}"`,
             });
-            if (dup.data.total_count > 0) { core.info(`Open audit issue already exists (#${dup.data.items[0].number}) — skipping duplicate.`); return; }
+            if (dup.data.total_count > 0) { core.info(`Open audit issue already exists (#${dup.data.items[0].number}), skipping duplicate.`); return; }
             const date = new Date().toISOString().slice(0, 10);
             await github.rest.issues.create({
               owner, repo,
@@ -64,6 +64,6 @@ jobs:
               body: [
                 'Automated weekly audit (`tools/audit_repo.py`, workflow `weekly-audit.yml`).',
                 '', '```md', report.slice(0, 6000), '```', '',
-                'Full findings are in the workflow run artifacts. Triage: verify each finding in context, fix or wontfix, then close this issue — the next Monday run will open a fresh one only if findings remain.',
+                'Full findings are in the workflow run artifacts. Triage: verify each finding in context, fix or wontfix, then close this issue, the next Monday run will open a fresh one only if findings remain.',
               ].join('\n'),
             });

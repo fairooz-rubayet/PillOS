@@ -12,6 +12,6 @@ Find and implement ONE small, high-value improvement in: $ARGUMENTS
    trivial work), keep it to one focused diff, and have `code-reviewer`
    review it independently before you accept it.
 3. Verify yourself: `python tools/build.py`, host tests, and
-   `python tools/audit_repo.py` — report actual outputs.
+   `python tools/audit_repo.py`, report actual outputs.
 4. Summarize: what changed, why, test evidence, and how to revert.
    No merges, no force-pushes, no hardware flashing.

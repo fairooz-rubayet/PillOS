@@ -15,5 +15,5 @@ Generate a prioritized engineering roadmap for PillOS, scoped to: $ARGUMENTS
 3. Merge into one roadmap: items with impact, effort (S/M/L), affected
    files, dependencies between items, and a release grouping (next patch /
    next minor / backlog). Every item needs evidence (file:line or commit),
-   not opinion. No edits — the roadmap is the deliverable; write it here
+   not opinion. No edits, the roadmap is the deliverable; write it here
    and offer to save it under `docs/` if wanted.

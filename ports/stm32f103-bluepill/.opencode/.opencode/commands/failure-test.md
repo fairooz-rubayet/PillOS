@@ -6,7 +6,7 @@ subagent: true
 
 Failure-simulator pass scoped to: $ARGUMENTS
 
-PillOS has no network/database — simulate the failures its inputs can
+PillOS has no network/database, simulate the failures its inputs can
 actually produce, in host tests (`tests/` only):
 - Malformed/hostile serial input to the shell parser and calculator:
   empty lines, oversized tokens, embedded NULs, unbalanced expressions,
@@ -19,5 +19,5 @@ actually produce, in host tests (`tests/` only):
 For each scenario: write the test, run it, and report pass/fail with the
 actual output. A crash or UB found (compile the test build with
 `-fsanitize=address,undefined` locally when available) is a finding to
-report with a minimal reproducer — do not silently "fix" firmware code
+report with a minimal reproducer, do not silently "fix" firmware code
 from this command; hand fixes to the orchestrator as a separate change.

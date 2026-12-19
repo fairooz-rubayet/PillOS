@@ -1,5 +1,5 @@
 ---
-description: Reviews PillOS architecture — kernel/port/board layering, coupling, scalability. Read-only; produces findings, never edits.
+description: Reviews PillOS architecture, kernel/port/board layering, coupling, scalability. Read-only; produces findings, never edits.
 mode: subagent
 color: "#a371f7"
 permissions:

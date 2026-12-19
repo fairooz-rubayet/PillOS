@@ -2,7 +2,7 @@ name: PR Intelligence
 
 # Static, secret-free PR summary: changed-file risk map, test-change and
 # marker/secret-pattern findings, posted as ONE updating comment.
-# AI review is on demand via /oc (see opencode-trigger.yml) — this job
+# AI review is on demand via /oc (see opencode-trigger.yml), this job
 # never executes PR code and needs no API key.
 
 on:
@@ -45,17 +45,17 @@ jobs:
               for (const line of (f.patch || '').split('\n')) {
                 if (!line.startsWith('+') || line.startsWith('+++')) continue;
                 if (!f.filename.endsWith('.md') && !line.includes('.test(') && !line.includes('markers added') && /\b(TODO|FIXME|XXX|HACK)\b/.test(line)) markers.push(f.filename);
-                if (secretRe.test(line)) secretHints.push(f.filename); // filename only — never echo the line
+                if (secretRe.test(line)) secretHints.push(f.filename); // filename only, never echo the line
               }
             }
 
             const lines = [marker, '## PR Intelligence (static summary)', '',
               `Changed files: **${files.length}** (firmware: ${firmware.length}, tests: ${tests.length}, workflows: ${workflows.length}, other: ${other.length})`, ''];
-            if (critical.length) lines.push(`⚠️ **High-risk areas touched — extra scrutiny warranted:** ${critical.map(f => '`' + f + '`').join(', ')}`, '');
+            if (critical.length) lines.push(`⚠️ **High-risk areas touched, extra scrutiny warranted:** ${critical.map(f => '`' + f + '`').join(', ')}`, '');
             if (firmware.length && !tests.length) lines.push('🧪 Firmware changed with **no test changes**. If the module is host-testable (`calc`, `ringbuf`), add/extend `tests/host_test.c`. Hardware-bound paths: state that explicitly in the PR description.', '');
-            if (workflows.length) lines.push(`⚙️ Workflow files changed: ${workflows.map(f => '`' + f + '`').join(', ')} — check least-privilege \`permissions:\` (see docs/SECURITY_MODEL.md).`, '');
+            if (workflows.length) lines.push(`⚙️ Workflow files changed: ${workflows.map(f => '`' + f + '`').join(', ')}, check least-privilege \`permissions:\` (see docs/SECURITY_MODEL.md).`, '');
             if (markers.length) lines.push(`📌 TODO/FIXME-style markers added in: ${[...new Set(markers)].map(f => '`' + f + '`').join(', ')}`, '');
-            if (secretHints.length) lines.push(`🚨 Possible hardcoded secret pattern in added lines of: ${[...new Set(secretHints)].map(f => '`' + f + '`').join(', ')} — values intentionally not shown. Rotate if real.`, '');
+            if (secretHints.length) lines.push(`🚨 Possible hardcoded secret pattern in added lines of: ${[...new Set(secretHints)].map(f => '`' + f + '`').join(', ')}, values intentionally not shown. Rotate if real.`, '');
             lines.push('CI (host tests + firmware build) runs separately. For an AI review, a maintainer can comment `/oc review this PR`. This comment is updated in place on every push.');
 
             const body = lines.join('\n');

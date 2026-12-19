@@ -1,9 +1,8 @@
-# PillOS Autonomous Engineering System — Architecture
+# PillOS Autonomous Engineering System, Architecture
 
 Layers, bottom-up. Everything here is real configuration in this repo
 (OpenCode V2 syntax per https://opencode.ai/docs/agents and /docs/commands;
-note V2 discovers `.opencode/agents/` and `.opencode/commands/` — plural —
-the legacy singular directories still work but are not used).
+note V2 discovers `.opencode/agents/` and `.opencode/commands/`, plural, the legacy singular directories still work but are not used).
 
 ```
 GitHub events ──► Actions ──► static checks (no secrets, always on)
@@ -34,7 +33,7 @@ Guardrails: opencode.jsonc (deny merge/force-push/flash) + AGENTS.md
 | `researcher` | subagent | no | git + audit tool | Archaeology, unfinished work, debt, doc drift |
 | `release-readiness` | subagent | no | build/tests/git read | GO/NO-GO gate before tagging |
 
-No agent pins a model — each inherits the session model, so the system works
+No agent pins a model, each inherits the session model, so the system works
 with whatever provider the maintainer configures (see docs/SETUP_GUIDE.md).
 
 ## Delegation rules
@@ -42,11 +41,11 @@ with whatever provider the maintainer configures (see docs/SETUP_GUIDE.md).
 - Subagents run in fresh child sessions in the background; the orchestrator
   owns file allocation so parallel work never overlaps.
 - Only `orchestrator` may launch specialists (its permission list); other
-  agents cannot spawn agents — keeps token spend and blast radius bounded.
+  agents cannot spawn agents, keeps token spend and blast radius bounded.
 - Every claim must be re-verified by the consolidator (build/test outputs),
   per AGENTS.md. Agents must not fabricate results or coverage.
 
-## Advanced capabilities (mission §5) — where each lives
+## Advanced capabilities (mission §5), where each lives
 
 | Capability | Implementation |
 |---|---|
@@ -62,14 +61,14 @@ with whatever provider the maintainer configures (see docs/SETUP_GUIDE.md).
 ## Commands (`.opencode/commands/`)
 
 `/audit` `/challenge` `/optimize` `/security` `/test-gap` `/unfinished`
-`/roadmap` `/explain` `/dependencies` `/failure-test` `/improve` — see
+`/roadmap` `/explain` `/dependencies` `/failure-test` `/improve`, see
 `docs/AGENT_GUIDE.md`. Each is a thin, repo-specific prompt template bound to
 its specialist agent; `$ARGUMENTS` is never interpolated into shell blocks.
 
 ## Hard limits (by design)
 
 Agents cannot merge PRs, force-push, or flash hardware (denied in
-`opencode.jsonc` and agent permissions). CI cannot flash either — no
+`opencode.jsonc` and agent permissions). CI cannot flash either, no
 hardware exists in runners. Unattended fixing happens only through the
 label-gated flow in `docs/GITHUB_AUTOMATION.md`, and even then the output
 is a PR for human review.

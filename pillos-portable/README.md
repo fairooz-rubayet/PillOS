@@ -3,7 +3,7 @@
 A tiny, portable cooperative "mini-OS" for microcontroller boards (including STM32 "pill" boards).  
 Goal: one small core + a thin HAL per MCU, so the same app runs on many microcontrollers.
 
-**Status:** v0.1.0 — cooperative scheduler, portable HAL, **290 MCU ports** (291 PlatformIO board envs) + bare-metal stubs.
+**Status:** v0.1.0, cooperative scheduler, portable HAL, **290 MCU ports** (291 PlatformIO board envs) + bare-metal stubs.
 
 ## Supported microcontrollers / boards
 
@@ -165,11 +165,11 @@ int main(void) {
 ```
 
 Key calls:
-- `pillos_init()` — init HAL + OS
-- `pillos_task_create(name, fn, arg, period_ms)` — register a periodic/cooperative task
+- `pillos_init()`, init HAL + OS
+- `pillos_task_create(name, fn, arg, period_ms)`, register a periodic/cooperative task
 - `pillos_task_suspend(id)` / `pillos_task_resume(id)`
-- `pillos_sleep_ms(ms)` — cooperative blocking delay
-- `pillos_run()` — scheduler loop
+- `pillos_sleep_ms(ms)`, cooperative blocking delay
+- `pillos_run()`, scheduler loop
 
 ## Adding support for a new microcontroller
 

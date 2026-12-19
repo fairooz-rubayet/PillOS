@@ -12,12 +12,12 @@
   }
 
   const ports = {
-    bluepill: { name: 'STM32F103C8T6 — Blue Pill', dir: 'ports/stm32f103-bluepill', board:'bluepill' },
-    stm32f4_discovery: { name: 'STM32F407VG — Discovery', dir: 'ports/stm32f407-discovery', board:'stm32f4_discovery' },
-    rp2040: { name: 'RP2040 — Raspberry Pi Pico', dir: 'ports/rp2040-pico', board:'rp2040' },
-    samd21_zero: { name: 'SAMD21G18A — Arduino Zero', dir: 'ports/samd21-zero', board:'samd21_zero' },
-    nrf52840: { name: 'nRF52840 — Nordic', dir: 'ports/nrf52840', board:'nrf52840' },
-    uno: { name: 'ATmega328P — Arduino Uno', dir: 'ports/atmega328p-uno', board:'uno' }
+    bluepill: { name: 'STM32F103C8T6, Blue Pill', dir: 'ports/stm32f103-bluepill', board:'bluepill' },
+    stm32f4_discovery: { name: 'STM32F407VG, Discovery', dir: 'ports/stm32f407-discovery', board:'stm32f4_discovery' },
+    rp2040: { name: 'RP2040, Raspberry Pi Pico', dir: 'ports/rp2040-pico', board:'rp2040' },
+    samd21_zero: { name: 'SAMD21G18A, Arduino Zero', dir: 'ports/samd21-zero', board:'samd21_zero' },
+    nrf52840: { name: 'nRF52840, Nordic', dir: 'ports/nrf52840', board:'nrf52840' },
+    uno: { name: 'ATmega328P, Arduino Uno', dir: 'ports/atmega328p-uno', board:'uno' }
   };
 
   const select = document.getElementById('portSelect');

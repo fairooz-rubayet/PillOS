@@ -1,5 +1,5 @@
 ---
-description: Independent review of PillOS changes — bugs, maintainability, consistency with kernel design. Read-only; reviews work it did not write.
+description: Independent review of PillOS changes, bugs, maintainability, consistency with kernel design. Read-only; reviews work it did not write.
 mode: subagent
 color: "#79c0ff"
 permissions:

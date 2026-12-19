@@ -1,4 +1,4 @@
-﻿# PillOS Unified Monorepo — Migration Plan
+﻿# PillOS Unified Monorepo, Migration Plan
 
 **Date:** 2026-12-19  
 **Branch:** `feature/unified-pillos-monorepo` (local preparation)  
@@ -25,8 +25,8 @@ All six MCU repos: MIT licensed, single-branch `main` at time of inspection, no 
 
 ### Common structure (all 6 MCU ports)
 Each port follows the same layout:
-- `firmware/` — `main.c`, `kernel.c/h`, `port.c/h`, `board.c/h`, `uart.c/h`, `shell.c/h`, `apps.c/h`, `calc.c/h`, `oled.c/h`, `i2c_bitbang.c/h`, `ringbuf.h`, `config.h`, plus per-MCU `startup_*.c`, `*.ld`, `*_regs.h` (AVR has no startup/linker/regs files).
-- `tests/host_test.c` — host-side test.
+- `firmware/`, `main.c`, `kernel.c/h`, `port.c/h`, `board.c/h`, `uart.c/h`, `shell.c/h`, `apps.c/h`, `calc.c/h`, `oled.c/h`, `i2c_bitbang.c/h`, `ringbuf.h`, `config.h`, plus per-MCU `startup_*.c`, `*.ld`, `*_regs.h` (AVR has no startup/linker/regs files).
+- `tests/host_test.c`, host-side test.
 - `tools/build.py`, `tools/flash.ps1` (RP2040 also has `tools/make_uf2.py` and vendored `tools/boot2/*`).
 - `docs/ARCHITECTURE.md`, `README.md`, `LICENSE`, `Makefile`, `CMakeLists.txt`, `.gitignore`.
 - PillOS (Blue Pill) additionally contains `.opencode/`, `.github/workflows/`, `docs/` site, `AGENTS.md`, `opencode.jsonc` (preserved).
@@ -39,11 +39,11 @@ Each port follows the same layout:
 - `i2c_bitbang.h` (identical)
 
 ### Code that differs (kept per-port, NOT force-unified)
-- `kernel.c`: Cortex-M ports share the same policy/structure but differ in register-header include and a small SCB/SHPR detail (RP2040 M0+ uses `SCB_SHP_WORD` form). **AVR (ATmega328P) kernel.c is materially different** (8-bit SP, byte stack pool, different frame/save model, `sleep` idle) — same policy, different mechanism. => Canonical Cortex-M ref stored in `kernel/`; AVR ref stored in `arch/avr/`; **each port keeps its own working kernel.c**.
+- `kernel.c`: Cortex-M ports share the same policy/structure but differ in register-header include and a small SCB/SHPR detail (RP2040 M0+ uses `SCB_SHP_WORD` form). **AVR (ATmega328P) kernel.c is materially different** (8-bit SP, byte stack pool, different frame/save model, `sleep` idle), same policy, different mechanism. => Canonical Cortex-M ref stored in `kernel/`; AVR ref stored in `arch/avr/`; **each port keeps its own working kernel.c**.
 - `port.c` / `port.h`: architecture/MCU-specific (context switch, tick, interrupt control). AVR port.h differs. Kept per-port.
 - `board.c/h`, `uart.c/h`, `config.h`, `main.c`: per-MCU.
 - `startup_*.c`, `*.ld`, `*_regs.h`: per-MCU (absent on AVR by design).
-- `shell.c/h`, `apps.c/h`, `i2c_bitbang.c`: small per-port variations (2 variants observed for shell/apps headers) — kept per-port to avoid breakage.
+- `shell.c/h`, `apps.c/h`, `i2c_bitbang.c`: small per-port variations (2 variants observed for shell/apps headers), kept per-port to avoid breakage.
 - `Makefile`, `CMakeLists.txt`, `tools/build.py`: per-port toolchain/flags.
 
 ### PillOS-Portable (Hub)
@@ -124,7 +124,7 @@ PillOS/
 ## 8. PillOS vs PillOS-Portable
 
 - **PillOS (this repo, ports/*)**: preemptive, tick-driven, round-robin kernel with architecture-specific context switch (PendSV/naked ISR). Per-MCU bare-metal ports.
-- **PillOS-Portable (pillos-portable/)**: cooperative scheduler with a thin portable HAL (`pillos_hal.h`), PlatformIO multi-env. Different scheduling model — intentionally kept separate.
+- **PillOS-Portable (pillos-portable/)**: cooperative scheduler with a thin portable HAL (`pillos_hal.h`), PlatformIO multi-env. Different scheduling model, intentionally kept separate.
 
 ## 9. Safety / Constraints Honored
 
@@ -138,7 +138,7 @@ PillOS/
 ## 10. Recommended Next Steps (require your approval)
 
 1. Review this local repo at `E:\04_Projects\PillOS-Unified` (branch `feature/unified-pillos-monorepo`).
-2. Decide target remote: consolidate into existing `fairooz-rubayet/PillOS` (replacing contents on a reviewed branch/PR) OR rename/use Hub — **your call**.
+2. Decide target remote: consolidate into existing `fairooz-rubayet/PillOS` (replacing contents on a reviewed branch/PR) OR rename/use Hub, **your call**.
 3. If approved: push `feature/unified-pillos-monorepo` to the chosen remote (no force-push), open PR for review.
 4. Optionally re-run migration with full-history `git subtree` for deeper provenance.
 5. Run CI on GitHub after push approval; confirm per-port builds with toolchains installed.

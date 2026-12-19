@@ -2,7 +2,7 @@ name: OpenCode (/oc)
 
 # Canonical OpenCode GitHub integration: comment `/oc <task>` (or
 # `/opencode <task>`) on an issue or PR review comment and OpenCode runs
-# in Actions — answering, or (on issues) branching and opening a PR.
+# in Actions, answering, or (on issues) branching and opening a PR.
 # It NEVER merges. Disabled until a maintainer sets repo variable
 # OPENCODE_ENABLED=true and secret ANTHROPIC_API_KEY (docs/SETUP_GUIDE.md).
 # The sst/opencode action itself verifies the commenter's permissions.

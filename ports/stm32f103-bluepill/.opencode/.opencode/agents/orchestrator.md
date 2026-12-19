@@ -1,5 +1,5 @@
 ---
-description: Coordinates complex PillOS engineering tasks — breaks work into subtasks, delegates to specialists, consolidates and verifies. Prevents conflicting edits and never merges.
+description: Coordinates complex PillOS engineering tasks, breaks work into subtasks, delegates to specialists, consolidates and verifies. Prevents conflicting edits and never merges.
 mode: all
 color: "#58a6ff"
 permissions:
@@ -62,7 +62,7 @@ Rules:
   PR description. Never use two agents where one suffices.
 - Always end with verification you actually ran: `python tools/build.py`
   and the host tests (see AGENTS.md). Never report success from an agent's
-  claim alone — re-check its evidence.
+  claim alone, re-check its evidence.
 - Never merge PRs, never force-push, never flash hardware. Stop and ask the
   human when requirements are ambiguous or a change touches
   `firmware/kernel.c`, `firmware/port.c`, `firmware/startup_stm32f103.c`,

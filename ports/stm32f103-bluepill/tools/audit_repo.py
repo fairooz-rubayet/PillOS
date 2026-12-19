@@ -81,7 +81,7 @@ def audit():
                         continue
                     target = os.path.normpath(os.path.join(os.path.dirname(path), url))
                     if os.path.commonpath([target, ROOT]) != ROOT:
-                        continue  # GitHub-relative link (e.g. ../../releases) — not locally verifiable
+                        continue  # GitHub-relative link (e.g. ../../releases), not locally verifiable
                     if not os.path.exists(target):
                         findings.append({"check": "broken-link", "file": r, "line": i,
                                          "severity": "medium", "detail": f"link target missing: {url}"})
@@ -126,7 +126,7 @@ def main():
         print(f"## {check} ({len(by[check])})")
         for f in by[check][:50]:
             loc = f["file"] + (f":{f['line']}" if f["line"] else "")
-            print(f"- [{f['severity']}] {loc} — {f['detail']}")
+            print(f"- [{f['severity']}] {loc}, {f['detail']}")
         if len(by[check]) > 50:
             print(f"- …and {len(by[check]) - 50} more (see JSON output)")
         print()
