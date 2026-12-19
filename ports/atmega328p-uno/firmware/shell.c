@@ -176,6 +176,73 @@ static void cmd_mem(int argc, char **argv)
            (unsigned long)((unsigned int)CONFIG_RAM_BYTES - static_used));
 }
 
+static void cmd_monitor(int argc, char **argv)
+{
+    if (argc >= 2) {
+        if (strcmp(argv[1], "--stats") == 0) {
+            /* detailed one-shot snapshot (default view) */
+        } else if (strcmp(argv[1], "--help") == 0 ||
+                   strcmp(argv[1], "-h") == 0) {
+            printf("usage: monitor [--stats]\n");
+            printf("  monitor --stats  uptime, tasks, states, stack pool, LED\n");
+            return;
+        } else {
+            printf("monitor: unknown option '%s'\n", argv[1]);
+            printf("usage: monitor [--stats]\n");
+            return;
+        }
+    }
+
+    {
+        uint32_t up_s = kernel_uptime_s();
+        uint32_t ms = kernel_tick_ms();
+        int current = kernel_current_task_index();
+        const char *current_name = "?";
+        task_info_t current_info;
+        int ready = 0;
+        int running = 0;
+        int blocked = 0;
+        uint32_t pool_used = kernel_stack_pool_used_bytes();
+        uint32_t pool_total = (uint32_t)CONFIG_STACK_POOL_WORDS * 4u;
+
+        if (current >= 0 &&
+            kernel_get_task_info(current, &current_info) == 0 &&
+            current_info.name != NULL) {
+            current_name = current_info.name;
+        }
+
+        for (int i = 0; i < CONFIG_MAX_TASKS; i++) {
+            task_info_t info;
+            if (kernel_get_task_info(i, &info) != 0) {
+                continue;
+            }
+            switch (info.state) {
+                case TASK_READY:   ready++;   break;
+                case TASK_RUNNING: running++; break;
+                case TASK_BLOCKED: blocked++; break;
+                default:           break;
+            }
+        }
+
+        printf("monitor --stats\n");
+        printf("  uptime : %lu s (%lu ms, %lu ticks)\n",
+               (unsigned long)up_s,
+               (unsigned long)ms,
+               (unsigned long)ms);
+        printf("  tick   : %d Hz, slice %d ms\n",
+               CONFIG_TICK_HZ, CONFIG_TIME_SLICE_MS);
+        printf("  tasks  : %d created, current #%d (%s)\n",
+               kernel_task_count(), current, current_name);
+        printf("  states : ready %d, running %d, blocked %d\n",
+               ready, running, blocked);
+        printf("  stack  : pool %lu / %lu bytes used\n",
+               (unsigned long)pool_used, (unsigned long)pool_total);
+        printf("  led    : %s, blink %lu ms\n",
+               led_app_mode_name(led_app_get_mode()),
+               (unsigned long)led_app_get_blink_ms());
+    }
+}
+
 static void cmd_echo(int argc, char **argv)
 {
     for (int i = 1; i < argc; i++) {
@@ -253,6 +320,7 @@ const command_t command_table[] = {
     {"info",    "chip, clocks, build info",                cmd_info},
     {"led",     "led on|off|toggle|blink [ms]",            cmd_led},
     {"mem",     "RAM and stack pool usage",                cmd_mem},
+    {"monitor", "monitor [--stats]  uptime/tasks/stack stats", cmd_monitor},
 #if CONFIG_OLED_ENABLED
     {"oled",    "oled on|off  (SSD1306 dashboard)",        cmd_oled},
 #endif
