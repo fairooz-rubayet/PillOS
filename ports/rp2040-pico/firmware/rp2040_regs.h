@@ -3,8 +3,8 @@
  *
  * Offsets verified against the RP2040 datasheet / pico-sdk register
  * headers (CLOCKS, XOSC, PLL, SIO, RESETS, IO_BANK0, PADS_BANK0).
- * NOTE the M0+ SCB difference: the priority registers start at 0x18
- * (SHP0/SHP1), one word earlier than on Cortex-M3/M4.
+ * NOTE the M0+ SCB difference: words at 0x18/0x1C are reserved; the
+ * PendSV/SysTick priority word (handlers 12-15) is at 0x20, as on M3/M4.
  */
 #ifndef PILLOS_RP2040_REGS_H
 #define PILLOS_RP2040_REGS_H
@@ -23,13 +23,14 @@ typedef struct {
     volatile uint32_t AIRCR;   /* 0x0C */
     volatile uint32_t SCR;     /* 0x10 */
     volatile uint32_t CCR;     /* 0x14 */
-    volatile uint32_t SHP0;    /* 0x18: byte2=PendSV, byte3=SysTick prio */
-    volatile uint32_t SHP1;    /* 0x1C */
+    volatile uint32_t SHP0;    /* 0x18: reserved on Cortex-M0+ */
+    volatile uint32_t SHP1;    /* 0x1C: reserved */
+    volatile uint32_t SHP2;    /* 0x20: byte2=PendSV, byte3=SysTick prio */
 } SCB_Type;
 #define SCB ((SCB_Type *)SCB_BASE)
 
-/* Same bit layout as M3/M4's SHPR2 word, one word earlier on M0+. */
-#define SCB_SHP_WORD (*(volatile uint32_t *)(SCB_BASE + 0x18u))
+/* PendSV/SysTick priority word: same layout as SHPR3 on Cortex-M3/M4. */
+#define SCB_SHP_WORD (*(volatile uint32_t *)(SCB_BASE + 0x20u))
 
 #define SCB_ICSR_PENDSVSET      (1u << 28)
 #define SCB_AIRCR_VECTKEY       (0x05FAu << 16)

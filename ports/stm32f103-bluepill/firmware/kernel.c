@@ -22,6 +22,13 @@
 
 #define STACK_PAINT 0xA5A5A5A5u
 
+/* Host-test build (tests/kernel_host): no WFI on a hosted CPU. */
+#ifdef PILLOS_HOST_TEST
+#define PILLOS_WFI() ((void)0)
+#else
+#define PILLOS_WFI() __asm volatile("wfi")
+#endif
+
 /* The saved stack pointer MUST be the first member: port.c does
  * `ldr r0, [r0]` to get the new task's sp from its TCB pointer. */
 struct tcb {
@@ -59,7 +66,7 @@ static void idle_fn(void *arg)
     (void)arg;
     for (;;) {
         /* Sleep until the next tick; SysTick wakes us to re-evaluate. */
-        __asm volatile("wfi");
+        PILLOS_WFI();
     }
 }
 
@@ -70,7 +77,7 @@ static void task_exit_trampoline(void)
 {
     (void)kernel_delay_ms(0xFFFFFFFFu); /* ~49 days, then reschedule   */
     for (;;) {
-        __asm volatile("wfi");
+        PILLOS_WFI();
     }
 }
 
@@ -128,7 +135,7 @@ void kernel_init(void)
     if (kernel_create_task("idle", idle_fn, NULL, CONFIG_IDLE_STACK_WORDS) != 0) {
         /* Cannot happen with sane config; hang loudly rather than run
          * a scheduler with no fallback task. */
-        for (;;) { __asm volatile("wfi"); }
+        for (;;) { PILLOS_WFI(); }
     }
     g_kernel_current = &tasks[0];
 }
@@ -138,6 +145,9 @@ int kernel_create_task(const char *name, task_fn_t fn, void *arg,
 {
     if (fn == NULL || stack_words < 32u) {
         return -1;
+    }
+    if (stack_words > CONFIG_STACK_POOL_WORDS) {
+        return -1; /* reject before the +1 rounding below can wrap a huge size */
     }
     /* Round the carve up to 8 bytes (stack alignment on Cortex-M). */
     uint32_t words = (stack_words + 1u) & ~1u;
@@ -189,6 +199,13 @@ void kernel_delay_ms(uint32_t ms)
         /* Pure yield: stay ready, just switch away now. */
         cur->timeslice_left = 0;
     } else {
+        /* The signed compare in kernel_on_tick() is wrap-safe only for
+         * delays < 2^31 ms. Clamp larger requests (incl. the exit
+         * trampoline's ~49-day park) instead of waking immediately
+         * once tick_ms_count + ms wraps past 2^32. */
+        if (ms > 0x7FFFFFFFu) {
+            ms = 0x7FFFFFFFu;
+        }
         cur->wake_tick = tick_ms_count + ms;
         cur->state = TASK_BLOCKED;
     }
@@ -216,7 +233,10 @@ uint32_t kernel_uptime_s(void)
 
 void kernel_start(void)
 {
-    SCB->SHPR2 = (0xFFu << 16) | (0xFFu << 24); /* PendSV + SysTick: lowest prio */
+    /* PendSV=PRI_14 (bits 23:16) and SysTick=PRI_15 (bits 31:24) both live
+     * in SHPR3 (SCB+0x20). SHPR2 holds SVCall - writing there left both
+     * handlers at reset priority 0 despite the intended lowest priority. */
+    SCB->SHPR3 = (0xFFu << 16) | (0xFFu << 24); /* PendSV + SysTick: lowest prio */
     port_systick_init(CONFIG_TICK_HZ, SystemCoreClock);
 
     /* First PendSV must not try to save the boot context (PSP invalid):
@@ -226,7 +246,7 @@ void kernel_start(void)
     port_pend_switch();
 
     for (;;) {
-        __asm volatile("wfi");
+        PILLOS_WFI();
     }
 }
 

@@ -62,4 +62,10 @@ flash: $(ELF)
 clean:
 	rm -rf $(BUILD_DIR)
 
-.PHONY: all clean flash
+
+# Host-side portable-module tests (calc + ringbuf). Needs a host gcc.
+test: | $(BUILD_DIR)
+	gcc -std=c11 -Wall -Wextra -pedantic -Ifirmware tests/host_test.c firmware/calc.c -o $(BUILD_DIR)/host_test
+	./$(BUILD_DIR)/host_test
+
+.PHONY: all clean flash test

@@ -24,11 +24,12 @@ typedef struct {
     volatile uint32_t AIRCR;
     volatile uint32_t SCR;
     volatile uint32_t CCR;
-    volatile uint32_t SHP0;    /* 0x18: byte2=PendSV, byte3=SysTick prio */
-    volatile uint32_t SHP1;    /* 0x1C */
+    volatile uint32_t SHP0;    /* 0x18: reserved on Cortex-M0+ */
+    volatile uint32_t SHP1;    /* 0x1C: reserved */
+    volatile uint32_t SHP2;    /* 0x20: byte2=PendSV, byte3=SysTick prio */
 } SCB_Type;
 #define SCB ((SCB_Type *)SCB_BASE)
-#define SCB_SHP_WORD (*(volatile uint32_t *)(SCB_BASE + 0x18u))
+#define SCB_SHP_WORD (*(volatile uint32_t *)(SCB_BASE + 0x20u))
 
 #define SCB_ICSR_PENDSVSET      (1u << 28)
 #define SCB_AIRCR_VECTKEY       (0x05FAu << 16)

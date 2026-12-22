@@ -138,6 +138,9 @@ int kernel_create_task(const char *name, task_fn_t fn, void *arg,
     if (fn == NULL || stack_words < 16u) {
         return -1;
     }
+    if (stack_words > CONFIG_STACK_POOL_WORDS) {
+        return -1; /* reject before the uint16_t byte conversion below can wrap */
+    }
     uint16_t bytes = (uint16_t)(stack_words * 4u);
 
     uint8_t lock = port_irq_lock();
@@ -187,6 +190,13 @@ void kernel_delay_ms(uint32_t ms)
     if (ms == 0u) {
         cur->timeslice_left = 0;
     } else {
+        /* The signed compare in kernel_on_tick() is wrap-safe only for
+         * delays < 2^31 ms. Clamp larger requests (incl. the exit
+         * trampoline's ~49-day park) instead of waking immediately
+         * once tick_ms_count + ms wraps past 2^32. */
+        if (ms > 0x7FFFFFFFu) {
+            ms = 0x7FFFFFFFu;
+        }
         cur->wake_tick = tick_ms_count + ms;
         cur->state = TASK_BLOCKED;
     }

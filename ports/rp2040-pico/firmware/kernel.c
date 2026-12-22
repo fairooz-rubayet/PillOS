@@ -139,6 +139,9 @@ int kernel_create_task(const char *name, task_fn_t fn, void *arg,
     if (fn == NULL || stack_words < 32u) {
         return -1;
     }
+    if (stack_words > CONFIG_STACK_POOL_WORDS) {
+        return -1; /* reject before the +1 rounding below can wrap a huge size */
+    }
     /* Round the carve up to 8 bytes (stack alignment on Cortex-M). */
     uint32_t words = (stack_words + 1u) & ~1u;
 
@@ -189,6 +192,13 @@ void kernel_delay_ms(uint32_t ms)
         /* Pure yield: stay ready, just switch away now. */
         cur->timeslice_left = 0;
     } else {
+        /* The signed compare in kernel_on_tick() is wrap-safe only for
+         * delays < 2^31 ms. Clamp larger requests (incl. the exit
+         * trampoline's ~49-day park) instead of waking immediately
+         * once tick_ms_count + ms wraps past 2^32. */
+        if (ms > 0x7FFFFFFFu) {
+            ms = 0x7FFFFFFFu;
+        }
         cur->wake_tick = tick_ms_count + ms;
         cur->state = TASK_BLOCKED;
     }
@@ -216,7 +226,9 @@ uint32_t kernel_uptime_s(void)
 
 void kernel_start(void)
 {
-    SCB_SHP_WORD = (0xFFu << 16) | (0xFFu << 24); /* PendSV + SysTick: lowest prio (M0+ SHP0 @ 0x18) */
+    /* PendSV (bits 23:16) + SysTick (bits 31:24) lowest prio: the SHPR3-layout
+     * word on Cortex-M0+ is at SCB+0x20 (see SCB_SHP_WORD in *_regs.h). */
+    SCB_SHP_WORD = (0xFFu << 16) | (0xFFu << 24); /* PendSV + SysTick: lowest prio */
     port_systick_init(CONFIG_TICK_HZ, SystemCoreClock);
 
     /* First PendSV must not try to save the boot context (PSP invalid):
