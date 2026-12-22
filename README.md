@@ -141,7 +141,7 @@ The per-port `ports/*/firmware/` sources are the authoritative, buildable implem
 
 `pillos-portable/` is a **different** project: a cooperative scheduler with a thin portable HAL (`pillos_hal.h`) targeting many MCU families via PlatformIO. It is **not** the same as the preemptive PillOS kernel used by the 6 ports above and is intentionally kept separate. See `pillos-portable/README.md`.
 
-Source-verified counts (from `pillos-portable/ports/` and `platformio.ini`): **290 MCU port directories, 291 PlatformIO envs**. A port directory/HAL entry means an in-tree implementation exists; it is not by itself a claim of physical-hardware verification for every board.
+Source-verified counts (from `pillos-portable/ports/` and `platformio.ini`): **291 MCU port directories, 291 PlatformIO envs**. A port directory/HAL entry means an in-tree implementation exists; it is not by itself a claim of physical-hardware verification for every board.
 
 ```sh
 cd pillos-portable
