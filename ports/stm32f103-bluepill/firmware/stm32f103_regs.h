@@ -31,8 +31,8 @@ typedef struct {
     volatile uint32_t SCR;
     volatile uint32_t CCR;
     volatile uint32_t SHPR1;   /* 0x18: MemManage/BusFault/UsageFault prio */
-    volatile uint32_t SHPR2;   /* 0x1C: byte2=PendSV, byte3=SysTick prio   */
-    volatile uint32_t SHPR3;
+    volatile uint32_t SHPR2;   /* 0x1C: byte3=SVCall prio (byte2 reserved) */
+    volatile uint32_t SHPR3;   /* 0x20: byte2=PendSV, byte3=SysTick prio */
 } SCB_Type;
 #define SCB ((SCB_Type *)SCB_BASE)
 
